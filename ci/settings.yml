@@ -14,6 +14,7 @@ meta:
     username: ((thunder-dome.username))
     password: ((thunder-dome.password))
     cacert:   ((thunder-dome.ca-certificate))
+    stemcell_family: bosh-vsphere-esxi   # thunder-dome is vSphere
 
   aws:
     access_key: ((cloudfoundry-community-aws.access_key_id))
