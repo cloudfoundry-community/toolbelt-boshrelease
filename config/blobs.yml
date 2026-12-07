@@ -134,10 +134,10 @@ tshark/libffi-3.8.3.tar.gz:
   size: 1773474
   object_id: 4dbbf9de-cf6e-427b-6a74-365084b522e5
   sha: sha256:ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2
-tshark/libgcrypt-1.11.2.tar.bz2:
-  size: 4237802
-  object_id: 21f08c8d-85ab-48d7-4614-2705fad3e90b
-  sha: sha256:6ba59dd192270e8c1d22ddb41a07d95dcdbc1f0fb02d03c4b54b235814330aac
+tshark/libgcrypt-1.12.5.tar.bz2:
+  size: 4526999
+  object_id: 3e162e1e-d959-484e-4a27-32e0873ffb30
+  sha: sha256:e44f3071bd66b6b06b7982af42bef28001984f7ea240f9fa74b575202686cbdd
 tshark/libgpg-error-1.62.tar.bz2:
   size: 1144881
   object_id: 76676412-9a98-4116-4462-141cc7e9686f
