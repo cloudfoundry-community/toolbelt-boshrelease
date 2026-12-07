@@ -18,3 +18,11 @@ properties:
   toolbelt.envrc:
     description: Additional commands to put in the environment setup script.
     default: ''
+
+  toolbelt.spruce:
+    description: >
+      What the `spruce` command runs when the toolbelt-spruce package is
+      present: `graft` (spruce-compatible) or `spruce` (the original, always
+      available as `spruce-orig`). Applied each time the toolbelt job starts;
+      `sudo spruce-select graft|spruce` changes it until then.
+    default: graft
