@@ -64,7 +64,7 @@ set -x
 #   tshark/glib-2.90.2.tar.xz           https://download.gnome.org/sources/glib/
 #   tshark/c-ares-1.34.9.tar.gz         https://c-ares.org/download/
 #   tshark/libpcap-1.11.1.tar.gz        https://www.tcpdump.org/release/
-#   tshark/libgpg-error-1.58.tar.bz2    https://gnupg.org/ftp/gcrypt/libgpg-error/
+#   tshark/libgpg-error-1.62.tar.bz2    https://gnupg.org/ftp/gcrypt/libgpg-error/
 #   tshark/libgcrypt-1.11.2.tar.bz2     https://gnupg.org/ftp/gcrypt/libgcrypt/
 #   tshark/wireshark-4.6.6.tar.xz       https://www.wireshark.org/download/src/all-versions/
 #   python/Python-3.14.10.tgz            https://www.python.org/downloads/source/
@@ -178,10 +178,10 @@ tar -xzf tshark/libpcap-1.11.1.tar.gz
  make -j${CPUS} && \
  make install) || exit 1
 
-# Build libgpg-error 1.58 - error handling library required by libgcrypt
+# Build libgpg-error 1.62 - error handling library required by libgcrypt
 # https://gnupg.org/ftp/gcrypt/libgpg-error/
-tar -xjf tshark/libgpg-error-1.58.tar.bz2
-(cd libgpg-error-1.58
+tar -xjf tshark/libgpg-error-1.62.tar.bz2
+(cd libgpg-error-1.62
  ./configure --prefix ${BOSH_INSTALL_TARGET} && \
  make -j${CPUS} && \
  make install) || exit 1
