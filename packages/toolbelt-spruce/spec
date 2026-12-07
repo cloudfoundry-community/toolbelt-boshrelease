@@ -2,5 +2,8 @@
 name: toolbelt-spruce
 dependencies: []
 files:
-    # https://github.com/geofffranks/spruce/releases/download/v1.35.5/spruce-linux-amd64
-  - spruce/spruce-linux-amd64
+  # https://github.com/geofffranks/spruce/releases
+  - spruce/spruce-linux-amd64   # installed as spruce-orig
+  # https://github.com/fivetwenty-io/graft/releases
+  - graft/graft_*_linux_amd64.tar.gz
+  - toolbelt-spruce/spruce-select
