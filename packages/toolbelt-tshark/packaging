@@ -58,7 +58,7 @@ set -x
 #
 # Current blobs and where to download new versions:
 #   tshark/libffi-3.8.3.tar.gz          https://github.com/libffi/libffi/releases
-#   tshark/pkgconf-2.3.0.tar.xz         https://distfiles.dereferenced.org/pkgconf/
+#   tshark/pkgconf-3.0.11.tar.xz         https://distfiles.dereferenced.org/pkgconf/
 #   tshark/meson-1.12.1.tar.gz          https://github.com/mesonbuild/meson/releases
 #   tshark/ninja-1.13.2-linux.zip       https://github.com/ninja-build/ninja/releases
 #   tshark/glib-2.82.2.tar.xz           https://download.gnome.org/sources/glib/
@@ -134,11 +134,11 @@ pip3 install --root-user-action=ignore --user tshark/meson-1.12.1.tar.gz
 unzip tshark/ninja-1.13.2-linux.zip
 mv ninja ${BOSH_INSTALL_TARGET}/bin
 
-# Build pkgconf 2.3.0 (pkg-config implementation, required by meson and cmake
+# Build pkgconf 3.0.11 (pkg-config implementation, required by meson and cmake
 # to discover installed libraries. The stemcell has no pkg-config binary.)
-# https://distfiles.dereferenced.org/pkgconf/pkgconf-2.3.0.tar.xz
-tar -xJf tshark/pkgconf-2.3.0.tar.xz
-(cd pkgconf-2.3.0
+# https://distfiles.dereferenced.org/pkgconf/pkgconf-3.0.11.tar.xz
+tar -xJf tshark/pkgconf-3.0.11.tar.xz
+(cd pkgconf-3.0.11
  ./configure --prefix ${BOSH_INSTALL_TARGET} && \
  make -j${CPUS} && \
  make install) || exit 1
