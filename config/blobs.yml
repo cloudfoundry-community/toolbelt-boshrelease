@@ -70,6 +70,10 @@ netsniff-ng/netsniff-ng-0.6.9.tar.gz:
   size: 804365
   object_id: 0094a093-1c1e-4c6f-7095-249025296a69
   sha: sha256:6a15bd176457d7f08ad19bb0b8f01cbe83d22231d6ecfe8e89b228a36b74dac9
+netsniff-ng/pkgconf-3.0.11.tar.xz:
+  size: 429908
+  object_id: b549325e-67e3-454d-4a8e-c7189bc3fccd
+  sha: sha256:d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4
 netsniff-ng/userspace-rcu-0.15.7.tar.bz2:
   size: 687049
   object_id: 9cdbc955-732b-4088-47dc-63d0eaddc92f
