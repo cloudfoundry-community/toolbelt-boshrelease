@@ -14,10 +14,27 @@ export PKG_CONFIG_PATH=${BOSH_INSTALL_TARGET}/lib/pkgconfig
 export LD_LIBRARY_PATH=${BOSH_INSTALL_TARGET}/lib
 export INCLUDE_PATH=${BOSH_INSTALL_TARGET}/include
 
+# The stemcell has no pkg-config, and the libnl and netfilter configure
+# scripts need one. Build pkgconf first and put it on PATH as pkg-config.
+# (cd blobs/netsniff-ng ; curl -LSsO https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.11.tar.xz)
+export PATH=${BOSH_INSTALL_TARGET}/bin:${PATH}
+tar -xJf netsniff-ng/pkgconf-3.0.11.tar.xz
+(cd pkgconf-3.0.11
+ ./configure --prefix ${BOSH_INSTALL_TARGET} \
+   --with-system-includedir=/usr/include \
+   --with-system-libdir=/usr/lib:/lib && \
+ make -j${CPUS} && \
+ make install) || exit 1
+ln -sf pkgconf ${BOSH_INSTALL_TARGET}/bin/pkg-config
+
 # (cd blobs/netsniff-ng ; curl -LSsO https://ftp.gnu.org/gnu/ncurses/ncurses-6.6.tar.gz)
 tar -xzf netsniff-ng/ncurses-6.6.tar.gz
 (cd ncurses-6.6
- ./configure --prefix ${BOSH_INSTALL_TARGET} --with-shared && \
+ # netsniff-ng looks for `pkg-config ncurses` or -lncurses: build the
+ # narrow library with .pc files. Its C++ binding is not used.
+ ./configure --prefix ${BOSH_INSTALL_TARGET} --with-shared \
+   --disable-widec --without-cxx-binding \
+   --enable-pc-files --with-pkg-config-libdir=${PKG_CONFIG_PATH} && \
  make -j${CPUS} && \
  make install) || exit 1
 
@@ -73,7 +90,9 @@ tar -xjf netsniff-ng/userspace-rcu-0.15.7.tar.bz2
 # (cd blobs/netsniff-ng ; curl -LSs https://github.com/dparrish/libcli/archive/V1.10.7.tar.gz -o libcli-1.10.7.tar.gz)
 tar -xzf netsniff-ng/libcli-1.10.7.tar.gz
 (cd libcli-1.10.7
- sed -i -e "s@/usr/local@${BOSH_INSTALL_TARGET}@" Makefile
+ # gcc 14+ warns about the calloc argument order in libcli, and its
+ # Makefile turns every warning into an error.
+ sed -i -e "s@/usr/local@${BOSH_INSTALL_TARGET}@" -e "s/ -Werror//" Makefile
  make -j${CPUS} && \
  make install) || exit 1
 
@@ -85,7 +104,8 @@ tar -xzf netsniff-ng/libnet-1.3.tar.gz
  make install) || exit 1
 
 # (cd blobs/netsniff-ng ; curl -LSsO https://github.com/netsniff-ng/netsniff-ng/archive/refs/tags/v0.6.9.tar.gz)
-# NB: mausezahn, curvetun and flowtop are silently failing...
+# flowtop and astraceroute need libGeoIP, which this package does not build;
+# configure leaves them out.
 tar -xzf netsniff-ng/netsniff-ng-0.6.9.tar.gz
 (cd netsniff-ng-0.6.9
  export PREFIX=${BOSH_INSTALL_TARGET}
@@ -95,6 +115,9 @@ tar -xzf netsniff-ng/netsniff-ng-0.6.9.tar.gz
 
  # because the configure script doesn't honor other flags,
  # rely on some default gcc behaviors
+ # gcc 15 compiles C23 by default, where an empty parameter list means
+ # (void); mausezahn's old declarations then conflict. Pin gnu17 here.
+ export CC="gcc -std=gnu17"
  export C_INCLUDE_PATH=${INCLUDE_PATH}
  export LIBRARY_PATH=${LD_LIBRARY_PATH}
 
