@@ -118,10 +118,10 @@ safe/safe-linux-amd64:
   size: 15572004
   object_id: 481afdc4-1a21-4eaa-50f2-6c9aa12da5d7
   sha: sha256:876fbbdb5f69634f64d0d6342f290ceb7a781f252e6f098d3bd512bc96231437
-screen/screen-5.0.1.tar.gz:
-  size: 897507
-  object_id: 7ae7735b-23ac-4d3a-65d3-509e2ef2d4f6
-  sha: sha256:2dae36f4db379ffcd14b691596ba6ec18ac3a9e22bc47ac239789ab58409869d
+screen/screen-5.0.3.tar.gz:
+  size: 892491
+  object_id: e99c6b11-235f-4d57-708c-86dc1c549593
+  sha: sha256:941c98ffecdca4bff4bbd1cd6f08fbd18967353affc46521040a999dafbd39a2
 spruce/spruce-linux-amd64:
   size: 29635501
   object_id: 68ab8372-81ff-4b08-4fbc-cc314dec3bad
