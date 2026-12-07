@@ -59,7 +59,7 @@ set -x
 # Current blobs and where to download new versions:
 #   tshark/libffi-3.8.3.tar.gz          https://github.com/libffi/libffi/releases
 #   tshark/pkgconf-2.3.0.tar.xz         https://distfiles.dereferenced.org/pkgconf/
-#   tshark/meson-1.10.1.tar.gz          https://github.com/mesonbuild/meson/releases
+#   tshark/meson-1.12.1.tar.gz          https://github.com/mesonbuild/meson/releases
 #   tshark/ninja-1.13.2-linux.zip       https://github.com/ninja-build/ninja/releases
 #   tshark/glib-2.82.2.tar.xz           https://download.gnome.org/sources/glib/
 #   tshark/c-ares-1.34.6.tar.gz         https://c-ares.org/download/
@@ -125,8 +125,8 @@ export PYTHONUSERBASE="${BOSH_INSTALL_TARGET}"
 # Install meson build system (required by glib 2.82+)
 # Installed via pip3 from a source tarball (not PyPI) since the compilation
 # VM has no internet access.
-# https://github.com/mesonbuild/meson/releases/tag/1.10.1
-pip3 install --root-user-action=ignore --user tshark/meson-1.10.1.tar.gz
+# https://github.com/mesonbuild/meson/releases/tag/1.12.1
+pip3 install --root-user-action=ignore --user tshark/meson-1.12.1.tar.gz
 
 # Install ninja build system (build executor used by meson)
 # Pre-built static Linux binary - no compilation needed.
