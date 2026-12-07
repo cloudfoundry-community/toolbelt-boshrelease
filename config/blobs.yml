@@ -62,10 +62,10 @@ netsniff-ng/libsodium-1.0.20.tar.gz:
   size: 1925167
   object_id: 6e079335-5dc4-403d-7dcb-3900bed17954
   sha: e37f50e66b4b90957cfef5792c6af6abf27ae9c6
-netsniff-ng/ncurses-6.5.tar.gz:
-  size: 3688489
-  object_id: 3dc0f960-e60f-472b-7e37-4f63f71babd5
-  sha: cde3024ac3f9ef21eaed6f001476ea8fffcaa381
+netsniff-ng/ncurses-6.6.tar.gz:
+  size: 3791150
+  object_id: af320b73-a4d6-4351-5e60-18c6dce922a3
+  sha: sha256:355b4cbbed880b0381a04c46617b7656e362585d52e9cf84a67e2009b749ff11
 netsniff-ng/netsniff-ng-0.6.8.tar.gz:
   size: 803566
   object_id: e77f4b4b-b6fc-4c6e-59fe-6b70d834755c
