@@ -34,10 +34,10 @@ jq/jq-1.8.2-linux-amd64:
   size: 2267912
   object_id: ffd55266-e9e5-40f0-6243-fb2728e0ccbb
   sha: sha256:b1c22172dd303f3be49e935aa56aa48a8b7a46e0bc838b4997d3bb451495870f
-mysql/mariadb-11.8.7.tar.gz:
-  size: 119377507
-  object_id: 2ef0552a-88e8-425a-6bf6-1a913c655015
-  sha: sha256:1a23a21549ce6e4803f0f149159e5c76b925f6fa4c955a4064f9c472b4b79a05
+mysql/mariadb-11.8.10.tar.gz:
+  size: 230680570
+  object_id: b8977240-bf17-4fa3-79de-655c8050d9cb
+  sha: sha256:77d62a86477d5b836da960f5228eb4e13458692ab775f2ad95d55fd4a4d3b117
 nats/nats-0.5.2-linux-amd64.zip:
   size: 10273405
   object_id: 71581107-1683-42bf-7022-445b22258080
