@@ -57,7 +57,7 @@ set -x
 #   5. Upload blobs:        bosh upload-blobs  (syncs to remote blobstore)
 #
 # Current blobs and where to download new versions:
-#   tshark/libffi-3.4.6.tar.gz          https://github.com/libffi/libffi/releases
+#   tshark/libffi-3.8.3.tar.gz          https://github.com/libffi/libffi/releases
 #   tshark/pkgconf-2.3.0.tar.xz         https://distfiles.dereferenced.org/pkgconf/
 #   tshark/meson-1.10.1.tar.gz          https://github.com/mesonbuild/meson/releases
 #   tshark/ninja-1.13.2-linux.zip       https://github.com/ninja-build/ninja/releases
@@ -97,10 +97,10 @@ export PIP_ROOT_USER_ACTION=ignore
 # meson, ninja, pkg-config) are found before any system equivalents.
 export PATH="${BOSH_INSTALL_TARGET}/bin:${BOSH_INSTALL_TARGET}/sbin:${PATH}"
 
-# Build libffi 3.4.6 (required by Python and glib)
-# https://github.com/libffi/libffi/releases/download/v3.4.6/libffi-3.4.6.tar.gz
-tar -xzf tshark/libffi-3.4.6.tar.gz
-(cd libffi-3.4.6
+# Build libffi 3.8.3 (required by Python and glib)
+# https://github.com/libffi/libffi/releases/download/v3.8.3/libffi-3.8.3.tar.gz
+tar -xzf tshark/libffi-3.8.3.tar.gz
+(cd libffi-3.8.3
  ./configure --prefix ${BOSH_INSTALL_TARGET} && \
  make -j${CPUS} && \
  make install) || exit 1
