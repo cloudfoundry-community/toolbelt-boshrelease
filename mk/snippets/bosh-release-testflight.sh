@@ -134,13 +134,13 @@ run() {
     bosh -n delete-deployment --force || true
 
     echo "== Building and uploading a dev release of $release"
-    bosh -n create-release --force --tarball="$tmp/release.tgz"
-    bosh -n upload-release --rebase "$tmp/release.tgz"
-    # Deploy exactly the version just built: "latest" could be another
-    # run's upload on a shared director.
-    mf=$(tar -tzf "$tmp/release.tgz" | grep -E '(^|/)release\.MF$' | head -n 1)
-    tar -xzf "$tmp/release.tgz" -C "$tmp" "$mf"
-    version=$(bosh int "$tmp/$mf" --path /version)
+    # A version no other upload has: a fresh checkout always builds the
+    # same dev version, and a rebased upload is renamed on the director,
+    # so deploying the built version would deploy an older release.
+    # Deploy exactly this version: "latest" could be another run's upload.
+    version="0+dev.$(date -u +%Y%m%d%H%M%S)"
+    bosh -n create-release --force --version="$version" --tarball="$tmp/release.tgz"
+    bosh -n upload-release "$tmp/release.tgz"
 
     bosh stemcells > "$tmp/stemcells"
     for os in $stemcells; do
