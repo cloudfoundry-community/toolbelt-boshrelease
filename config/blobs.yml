@@ -14,10 +14,22 @@ gaol/gaol-linux64:
   size: 8700442
   object_id: 6176383a-4259-4974-7ab8-7ca840f104c3
   sha: sha256:ee37a2dfc8ffc3c3b0a7480bb9c4ec2813f37a6abcf0b5a4764cf357963e6482
+graft/commit_sha:
+  size: 40
+  object_id: 9a699ff4-e8c7-4237-40a2-14e68ebd2ba0
+  sha: sha256:c95228c5fde9ff1439f068a19454906b6a43080f74456cd7bfa1be8b13b16b6e
 graft/graft_1.49.1_linux_amd64.tar.gz:
   size: 11067088
-  object_id: 58b82d83-6896-4bd8-7f20-aa350ec683ad
+  object_id: 80d32acd-964a-4e4a-5d85-31453b326ec1
   sha: sha256:a3ab87a79b57e7fc43a7e6ae84d4453545b61e38709e92fe7c342806daa5eb55
+graft/timestamp:
+  size: 20
+  object_id: 97e29046-cba0-4dab-4940-fb85a1c7d0a6
+  sha: sha256:4382214a789a70a97426e33afa3a2e6e2713ab0b98d90b47bdf1847f0616d667
+graft/url:
+  size: 59
+  object_id: 1eec9e39-72a3-4365-41b9-dfa78d3bee95
+  sha: sha256:4b8dbb4ca8b1adf28733feca30432db113866710a469964b411582184f7b9626
 jq/jq-1.8.1-linux-amd64:
   size: 2255816
   object_id: acf22495-3aac-41c4-6869-33be56c388e0
