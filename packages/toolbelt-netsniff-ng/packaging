@@ -49,9 +49,9 @@ tar -xjf netsniff-ng/libmnl-1.0.5.tar.bz2
  make -j${CPUS} && \
  make install) || exit 1
 
-# (cd blobs/netsniff-ng ; curl -LSsO https://netfilter.org/projects/libnetfilter_conntrack/files/libnetfilter_conntrack-1.0.9.tar.bz2)
-tar -xjf netsniff-ng/libnetfilter_conntrack-1.0.9.tar.bz2
-(cd libnetfilter_conntrack-1.0.9
+# (cd blobs/netsniff-ng ; curl -LSsO https://netfilter.org/projects/libnetfilter_conntrack/files/libnetfilter_conntrack-1.1.1.tar.xz)
+tar -xJf netsniff-ng/libnetfilter_conntrack-1.1.1.tar.xz
+(cd libnetfilter_conntrack-1.1.1
  ./configure --prefix ${BOSH_INSTALL_TARGET} && \
  make -j${CPUS} && \
  make install) || exit 1

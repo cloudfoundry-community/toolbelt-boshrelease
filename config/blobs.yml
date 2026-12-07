@@ -42,10 +42,10 @@ netsniff-ng/libnet-1.3.tar.gz:
   size: 595500
   object_id: 52312d3f-975d-46b4-4041-0d089c11093c
   sha: 0afd4169eb6be42f5e2a805b5370e1f881d45969
-netsniff-ng/libnetfilter_conntrack-1.0.9.tar.bz2:
-  size: 373177
-  object_id: abb028f0-75fe-4f6d-6372-11ab35863f9d
-  sha: 5e27ae89897080aa83eb32b836c4fbe16920db29
+netsniff-ng/libnetfilter_conntrack-1.1.1.tar.xz:
+  size: 313396
+  object_id: c8422cc4-f818-4eaa-688b-b51b555d9255
+  sha: sha256:769d3eaf57fa4fbdb05dd12873b6cb9a5be7844d8937e222b647381d44284820
 netsniff-ng/libnfnetlink-1.0.2.tar.bz2:
   size: 298844
   object_id: 3262cbd6-cc41-46bd-70da-22b23845cbd1
