@@ -126,10 +126,10 @@ tshark/c-ares-1.34.6.tar.gz:
   size: 1017864
   object_id: 063b5d18-f495-42c4-49d9-992cb40b9036
   sha: sha256:912dd7cc3b3e8a79c52fd7fb9c0f4ecf0aaa73e45efda880266a2d6e26b84ef5
-tshark/glib-2.82.2.tar.xz:
-  size: 5555528
-  object_id: a2ebe5dd-ac3a-474c-5c5b-78585dd5fa6c
-  sha: sha256:ab45f5a323048b1659ee0fbda5cecd94b099ab3e4b9abf26ae06aeb3e781fd63
+tshark/glib-2.90.2.tar.xz:
+  size: 5880164
+  object_id: 6ca971b9-7d6c-4626-622f-4c95ff8ae9df
+  sha: sha256:edf473b4f5ee70a31d2410622ee605dc4a2c8c46dbc0ec53c9abbaf3960232fd
 tshark/libffi-3.8.3.tar.gz:
   size: 1773474
   object_id: 4dbbf9de-cf6e-427b-6a74-365084b522e5
