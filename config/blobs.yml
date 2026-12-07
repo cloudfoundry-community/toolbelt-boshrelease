@@ -122,10 +122,10 @@ tree/tree-2.3.2.tgz:
   size: 70885
   object_id: 6224ecc8-6303-4368-5701-1c3037e203f6
   sha: sha256:6b941dd6cbecfb4d3250700e4d08d8e0c251488981dd4868b90d744234300e21
-tshark/c-ares-1.34.6.tar.gz:
-  size: 1017864
-  object_id: 063b5d18-f495-42c4-49d9-992cb40b9036
-  sha: sha256:912dd7cc3b3e8a79c52fd7fb9c0f4ecf0aaa73e45efda880266a2d6e26b84ef5
+tshark/c-ares-1.34.9.tar.gz:
+  size: 1083895
+  object_id: ea019b9b-3ea0-43dd-63fc-4150d32a3002
+  sha: sha256:9364b70a12eb59a06830fb488d9357f90100dff0d98b23ea3593a183d43e6f2f
 tshark/glib-2.90.2.tar.xz:
   size: 5880164
   object_id: 6ca971b9-7d6c-4626-622f-4c95ff8ae9df
