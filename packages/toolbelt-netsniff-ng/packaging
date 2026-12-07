@@ -84,10 +84,10 @@ tar -xzf netsniff-ng/libnet-1.3.tar.gz
  make -j${CPUS} && \
  make install) || exit 1
 
-# (cd blobs/netsniff-ng ; curl -LSsO https://github.com/netsniff-ng/netsniff-ng/archive/refs/tags/v0.6.8.tar.gz)
+# (cd blobs/netsniff-ng ; curl -LSsO https://github.com/netsniff-ng/netsniff-ng/archive/refs/tags/v0.6.9.tar.gz)
 # NB: mausezahn, curvetun and flowtop are silently failing...
-tar -xzf netsniff-ng/netsniff-ng-0.6.8.tar.gz
-(cd netsniff-ng-0.6.8
+tar -xzf netsniff-ng/netsniff-ng-0.6.9.tar.gz
+(cd netsniff-ng-0.6.9
  export PREFIX=${BOSH_INSTALL_TARGET}
  export NACL_INC_DIR=${BOSH_INSTALL_TARGET}/include/sodium
  export NACL_LIB_DIR=${BOSH_INSTALL_TARGET}/lib
