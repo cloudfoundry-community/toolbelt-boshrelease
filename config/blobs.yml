@@ -158,10 +158,10 @@ tshark/pkgconf-3.0.11.tar.xz:
   size: 429908
   object_id: b3d3aad6-7e76-4859-695d-07e2bdf689a7
   sha: sha256:d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4
-tshark/wireshark-4.6.6.tar.xz:
-  size: 56334204
-  object_id: adf43ba4-4cd0-4c68-586b-471ebaaa1ea0
-  sha: sha256:27e7ff780cd68a7466082be82ca26c06a002e74a71646ef3a6e4683e444c1a86
+tshark/wireshark-4.6.10.tar.xz:
+  size: 56704568
+  object_id: 1d4ec27f-16e8-4ede-677b-bc167b83afb1
+  sha: sha256:268f41bdf8acee561b670217cf6ea74cf9e779477543e59f92f1cd00294a03dd
 valkey/valkey-9.2.1.tar.gz:
   size: 5224638
   object_id: 0179ed38-b2bf-4f44-4bff-3c806d00b393
