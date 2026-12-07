@@ -2,5 +2,5 @@
 name: toolbelt-safe
 dependencies: []
 files:
-    # from https://github.com/jhunt/safe/releases
+    # https://github.com/cloudfoundry-community/safe/releases (v1.27.0)
   - safe/safe-linux-amd64
