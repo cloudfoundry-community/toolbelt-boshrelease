@@ -142,10 +142,10 @@ tshark/libgpg-error-1.58.tar.bz2:
   size: 1123899
   object_id: f0f9d02d-8bfa-4426-646d-623d213a485c
   sha: sha256:f943aea9a830a8bd938e5124b579efaece24a3225ff4c3d27611a80ce1260c27
-tshark/libpcap-1.10.5.tar.gz:
-  size: 974772
-  object_id: 3102fc4a-0b80-4e8d-4778-dd9a0478fa67
-  sha: sha256:37ced90a19a302a7f32e458224a00c365c117905c2cd35ac544b6880a81488f0
+tshark/libpcap-1.11.1.tar.gz:
+  size: 1074483
+  object_id: 4e222ae7-c32f-490c-57fc-b3451b36b7a9
+  sha: sha256:7985b1d20ff82c1e384115038046e0b15034648c6f45c92e08601d4ee1b369ed
 tshark/meson-1.12.1.tar.gz:
   size: 2524665
   object_id: 39ba8eb4-f681-4f5b-572e-31ce1eb4c5cd
