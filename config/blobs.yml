@@ -66,10 +66,10 @@ netsniff-ng/ncurses-6.6.tar.gz:
   size: 3791150
   object_id: af320b73-a4d6-4351-5e60-18c6dce922a3
   sha: sha256:355b4cbbed880b0381a04c46617b7656e362585d52e9cf84a67e2009b749ff11
-netsniff-ng/netsniff-ng-0.6.8.tar.gz:
-  size: 803566
-  object_id: e77f4b4b-b6fc-4c6e-59fe-6b70d834755c
-  sha: 07805b53ec197eeb8dd521c1afb1fd6089a385a5
+netsniff-ng/netsniff-ng-0.6.9.tar.gz:
+  size: 804365
+  object_id: 0094a093-1c1e-4c6f-7095-249025296a69
+  sha: sha256:6a15bd176457d7f08ad19bb0b8f01cbe83d22231d6ecfe8e89b228a36b74dac9
 netsniff-ng/userspace-rcu-0.15.7.tar.bz2:
   size: 687049
   object_id: 9cdbc955-732b-4088-47dc-63d0eaddc92f
