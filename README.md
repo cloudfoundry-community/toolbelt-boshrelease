@@ -77,7 +77,10 @@ The following `toolbelt-*` jobs exist:
 - `toolbelt-redis` - The [Redis CLI][redis].
 - `toolbelt-safe` - [safe][safe] is an alternate client for Vault.
 - `toolbelt-screen` - [screen][screen] Screen is a full-screen window manager that multiplexes a physical terminal between several processes.
-- `toolbelt-spruce` - [Spruce][spruce] is a YAML templating tool.
+- `toolbelt-spruce` - [Spruce][spruce] is a YAML templating tool. `spruce` runs
+  [graft][graft], a spruce-compatible fork; the original is `spruce-orig`.
+  Set the `toolbelt.spruce` property to `spruce` (or run
+  `sudo spruce-select spruce`) to make `spruce` run the original again.
 - `toolbelt-tcptrace` - Colorized tcpdump packet captures.
 - `toolbelt-tree` - Produce tree-based directory listings.
 - `toolbelt-tshark` - Terminal-mode [Wireshark][tshark], for analyzing network protocols at a higher level.  **LONG COMPILE TIMES**
@@ -140,5 +143,6 @@ Then, you can `bosh ssh` and see what it is like using Toolbelt!
 [safe]:        https://github.com/cloudfoundry-community/safe
 [screen]:      https://www.gnu.org/software/screen/
 [spruce]:      https://github.com/geofffranks/spruce
+[graft]:       https://github.com/fivetwenty-io/graft
 [tshark]:      https://www.wireshark.org/
 [vault]:       https://www.vaultproject.io/
