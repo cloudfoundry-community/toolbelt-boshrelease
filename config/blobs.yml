@@ -154,10 +154,10 @@ tshark/ninja-1.13.2-linux.zip:
   size: 134040
   object_id: 58a01296-c662-44ad-7d20-1dfe3c400e8a
   sha: sha256:5749cbc4e668273514150a80e387a957f933c6ed3f5f11e03fb30955e2bbead6
-tshark/pkgconf-2.3.0.tar.xz:
-  size: 316160
-  object_id: 2bc28dbf-66ce-4716-5caf-79eec1ae4793
-  sha: sha256:3a9080ac51d03615e7c1910a0a2a8df08424892b5f13b0628a204d3fcce0ea8b
+tshark/pkgconf-3.0.11.tar.xz:
+  size: 429908
+  object_id: b3d3aad6-7e76-4859-695d-07e2bdf689a7
+  sha: sha256:d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4
 tshark/wireshark-4.6.6.tar.xz:
   size: 56334204
   object_id: adf43ba4-4cd0-4c68-586b-471ebaaa1ea0
