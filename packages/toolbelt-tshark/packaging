@@ -62,7 +62,7 @@ set -x
 #   tshark/meson-1.12.1.tar.gz          https://github.com/mesonbuild/meson/releases
 #   tshark/ninja-1.13.2-linux.zip       https://github.com/ninja-build/ninja/releases
 #   tshark/glib-2.90.2.tar.xz           https://download.gnome.org/sources/glib/
-#   tshark/c-ares-1.34.6.tar.gz         https://c-ares.org/download/
+#   tshark/c-ares-1.34.9.tar.gz         https://c-ares.org/download/
 #   tshark/libpcap-1.10.5.tar.gz        https://www.tcpdump.org/release/
 #   tshark/libgpg-error-1.58.tar.bz2    https://gnupg.org/ftp/gcrypt/libgpg-error/
 #   tshark/libgcrypt-1.11.2.tar.bz2     https://gnupg.org/ftp/gcrypt/libgcrypt/
@@ -162,10 +162,10 @@ tar -xJf tshark/glib-2.90.2.tar.xz
 # These use standard autotools and have no special build considerations.
 # ============================================================================
 
-# Build c-ares 1.34.6 - async DNS resolver for network name resolution
+# Build c-ares 1.34.9 - async DNS resolver for network name resolution
 # https://c-ares.org/download/
-tar -xzf tshark/c-ares-1.34.6.tar.gz
-(cd c-ares-1.34.6
+tar -xzf tshark/c-ares-1.34.9.tar.gz
+(cd c-ares-1.34.9
  ./configure --prefix ${BOSH_INSTALL_TARGET} && \
  make -j${CPUS} && \
  make install) || exit 1
