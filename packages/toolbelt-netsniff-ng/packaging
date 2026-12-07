@@ -21,9 +21,9 @@ tar -xzf netsniff-ng/ncurses-6.6.tar.gz
  make -j${CPUS} && \
  make install) || exit 1
 
-# (cd blobs/netsniff-ng ; curl -LSsO https://github.com/jedisct1/libsodium/releases/download/1.0.20-RELEASE/libsodium-1.0.20.tar.gz)
-tar -xzf netsniff-ng/libsodium-1.0.20.tar.gz
-(cd libsodium-1.0.20
+# (cd blobs/netsniff-ng ; curl -LSsO https://github.com/jedisct1/libsodium/releases/download/1.0.22-RELEASE/libsodium-1.0.22.tar.gz)
+tar -xzf netsniff-ng/libsodium-1.0.22.tar.gz
+(cd libsodium-1.0.22
  ./configure --prefix ${BOSH_INSTALL_TARGET} && \
  make -j${CPUS} && \
  make install) || exit 1
