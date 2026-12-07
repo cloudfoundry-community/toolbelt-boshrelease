@@ -35,9 +35,9 @@ tar -xjf netsniff-ng/libnfnetlink-1.0.2.tar.bz2
  make -j${CPUS} && \
  make install) || exit 1
 
-# (cd blobs/netsniff-ng ; curl -LSsO https://github.com/thom311/libnl/releases/download/libnl3_10_0/libnl-3.10.0.tar.gz)
-tar -xzf netsniff-ng/libnl-3.10.0.tar.gz
-(cd libnl-3.10.0
+# (cd blobs/netsniff-ng ; curl -LSsO https://github.com/thom311/libnl/releases/download/libnl3_12_0/libnl-3.12.0.tar.gz)
+tar -xzf netsniff-ng/libnl-3.12.0.tar.gz
+(cd libnl-3.12.0
  ./configure --prefix ${BOSH_INSTALL_TARGET} && \
  make -j${CPUS} && \
  make install) || exit 1

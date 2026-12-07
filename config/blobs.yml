@@ -50,10 +50,10 @@ netsniff-ng/libnfnetlink-1.0.2.tar.bz2:
   size: 298844
   object_id: 3262cbd6-cc41-46bd-70da-22b23845cbd1
   sha: 1fc7023b970ac59410bc60120db9371c2946ff4f
-netsniff-ng/libnl-3.10.0.tar.gz:
-  size: 1116186
-  object_id: f45444a4-ec0a-4ab6-7fd5-ac134d841e65
-  sha: 1f35bba8516952d9043f0dac27219fdb0452570d
+netsniff-ng/libnl-3.12.0.tar.gz:
+  size: 1191546
+  object_id: 1ace55f9-a100-4a6c-5127-abf34205201c
+  sha: sha256:fc51ca7196f1a3f5fdf6ffd3864b50f4f9c02333be28be4eeca057e103c0dd18
 netsniff-ng/libpcap-1.10.5.tar.gz:
   size: 974772
   object_id: dc7031db-10c8-43be-7455-acf4e58b7a2b
