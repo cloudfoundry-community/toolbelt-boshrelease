@@ -9,7 +9,7 @@ files:
   - tshark/pkgconf-3.0.11.tar.xz
   - tshark/glib-2.90.2.tar.xz
   - tshark/c-ares-1.34.9.tar.gz
-  - tshark/libpcap-1.10.5.tar.gz
+  - tshark/libpcap-1.11.1.tar.gz
   - tshark/libgpg-error-1.58.tar.bz2
   - tshark/libgcrypt-1.11.2.tar.bz2
   - tshark/wireshark-4.6.6.tar.xz
