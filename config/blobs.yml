@@ -82,10 +82,10 @@ nmap/nmap-7.99.tar.bz2:
   size: 13036588
   object_id: 166b9e1b-d557-4485-5a47-c604bce92ba8
   sha: sha256:df512492ffd108e53a27a06f26d8635bbe89e0e569455dc8ffef058c035d51b2
-openbao/bao_2.5.4_Linux_x86_64.tar.gz:
-  size: 72596286
-  object_id: 181dbbcd-989c-41bf-4ff3-23a988927559
-  sha: sha256:7690853adccaf9bc413768e6bfed4d0ac5222b67f808ba71af0930189f22f94f
+openbao/openbao_2.7.3_linux_amd64.tar.gz:
+  size: 74960521
+  object_id: 2208ea12-1464-4ede-5500-2a1d9bc71e05
+  sha: sha256:131df9a21cf3dd2dff47107110b369c9974cbdaa482bcbc723b81b3403c68ecd
 postgresql/postgresql-16.14.tar.gz:
   size: 33046588
   object_id: 44ab9f49-e020-4b33-647a-b9ddb0707fcf
