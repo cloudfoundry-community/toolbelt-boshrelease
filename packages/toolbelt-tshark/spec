@@ -7,7 +7,7 @@ files:
   - tshark/meson-1.12.1.tar.gz
   - tshark/ninja-1.13.2-linux.zip
   - tshark/pkgconf-3.0.11.tar.xz
-  - tshark/glib-2.82.2.tar.xz
+  - tshark/glib-2.90.2.tar.xz
   - tshark/c-ares-1.34.6.tar.gz
   - tshark/libpcap-1.10.5.tar.gz
   - tshark/libgpg-error-1.58.tar.bz2
