@@ -2,7 +2,7 @@
 name: toolbelt-tshark
 dependencies: []
 files:
-  - tshark/libffi-3.4.6.tar.gz
+  - tshark/libffi-3.8.3.tar.gz
   - python/Python-3.14.2.tgz
   - tshark/meson-1.10.1.tar.gz
   - tshark/ninja-1.13.2-linux.zip
