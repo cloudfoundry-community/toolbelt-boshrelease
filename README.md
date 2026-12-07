@@ -64,7 +64,7 @@ Tools On The Belt
 The following `toolbelt-*` jobs exist:
 
 - `toolbelt-boss` - The Blacksmith CLI, [boss][boss]
-- `toolbelt-cf` - The Cloud Foundry CLI, [cf][cf] (ships cf7 7.7.12 and cf8 8.8.0; `cf` symlinks to cf8)
+- `toolbelt-cf` - The Cloud Foundry CLI, [cf][cf] (ships cf7 7.8.0 and cf8 8.19.0; `cf` symlinks to cf8)
 - `toolbelt-cfdot` - This diego tool now ships with the diego bosh release [cfdot][cfdot].  [cfdot usage documentation][cfdot-usage].
 - `toolbelt-gaol` - [A CLI for Garden][gaol] (DEPRECATED: unmaintained since 2018)
 - `toolbelt-jq` - [jq][jq], it's sed for JSON.

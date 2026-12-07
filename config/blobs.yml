@@ -6,10 +6,10 @@ cf-cli/cf7-cli_7.8.0_linux_x86-64.tgz:
   size: 7815617
   object_id: 6bc187e4-b507-4823-5c02-437ac519f29a
   sha: sha256:a663907f7a7ad193b6e3d3e7af7f916925f9e6e21a6a500e4711a46413aa1e74
-cf-cli/cf8-cli_8.18.3_linux_x86-64.tgz:
-  size: 9765051
-  object_id: 15e2acd1-da01-4ff9-4c7c-98a7a2dc90ea
-  sha: sha256:8942e2c3c98e83c7e14edbce939876bba7ff12a26f0f722c5aa5b079d357d50b
+cf-cli/cf8-cli_8.19.0_linux_x86-64.tgz:
+  size: 9877102
+  object_id: f74faa37-79cc-450d-43ee-ec70e21ae196
+  sha: sha256:98268ab3134bb3a1c97ffce797b4e6d35590a82e006cd098ad7a29f0a5cae7d8
 gaol/gaol-linux64:
   size: 8700442
   object_id: 6176383a-4259-4974-7ab8-7ca840f104c3
