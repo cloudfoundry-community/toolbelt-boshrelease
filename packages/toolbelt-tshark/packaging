@@ -46,7 +46,7 @@ set -x
 #
 # Source blobs are stored under two directories:
 #   tshark/                   - tshark dependencies
-#   python/Python-3.14.2.tgz - Python (shared blob with other packages)
+#   python/Python-3.14.10.tgz - Python (shared blob with other packages)
 #
 # The spec file (packages/toolbelt-tshark/spec) lists each blob explicitly
 # in dependency order. When upgrading a dependency:
@@ -67,7 +67,7 @@ set -x
 #   tshark/libgpg-error-1.58.tar.bz2    https://gnupg.org/ftp/gcrypt/libgpg-error/
 #   tshark/libgcrypt-1.11.2.tar.bz2     https://gnupg.org/ftp/gcrypt/libgcrypt/
 #   tshark/wireshark-4.6.6.tar.xz       https://www.wireshark.org/download/src/all-versions/
-#   python/Python-3.14.2.tgz            https://www.python.org/downloads/source/
+#   python/Python-3.14.10.tgz            https://www.python.org/downloads/source/
 #
 # ============================================================================
 
@@ -105,11 +105,11 @@ tar -xzf tshark/libffi-3.8.3.tar.gz
  make -j${CPUS} && \
  make install) || exit 1
 
-# Build Python 3.14.2 (required for meson build system)
+# Build Python 3.14.10 (required for meson build system)
 # Note: uses "make install" (not "make altinstall") so that unversioned
 # symlinks python3, pip3 are created. altinstall only creates python3.14/pip3.14.
-tar -xzf python/Python-3.14.2.tgz
-(cd Python-3.14.2
+tar -xzf python/Python-3.14.10.tgz
+(cd Python-3.14.10
   export C_INCLUDE_PATH="${BOSH_INSTALL_TARGET}/include"
   export LIBRARY_PATH="${BOSH_INSTALL_TARGET}/lib"
   export LD_LIBRARY_PATH="${BOSH_INSTALL_TARGET}/lib"
