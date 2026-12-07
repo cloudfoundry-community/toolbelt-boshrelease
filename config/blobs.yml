@@ -94,10 +94,10 @@ postgresql/postgresql-18.7.tar.gz:
   size: 30399584
   object_id: 32b0bff3-1a6d-4120-6e21-256968067cdf
   sha: sha256:19c2dc7d8520e10532d082b43c36c4d2dcc6cd9e40506c6f598e7338f84bbde7
-python/Python-3.14.2.tgz:
-  size: 30601597
-  object_id: ae7aff70-bfec-4130-552d-8f305502fc64
-  sha: sha256:c609e078adab90e2c6bacb6afafacd5eaf60cd94cf670f1e159565725fcd448d
+python/Python-3.14.10.tgz:
+  size: 31671453
+  object_id: a6698b65-aaae-4ea1-4768-2747341728da
+  sha: sha256:9e4996c19ae5a3df31f10c37723661f71d3455d73bd005f79df7098e5cc13192
 redis/redis-7.2.17.tar.gz:
   size: 3412620
   object_id: 7759dcf3-a13e-4237-6d77-5b6102e00c7f
