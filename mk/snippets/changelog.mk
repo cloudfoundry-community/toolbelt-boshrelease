@@ -109,15 +109,20 @@ changelog-check:
 # Both see only what has LANDED on this branch. A bump sitting in an open
 # PR is not counted.
 
-# Resolves $$range and $$subjects: the window, and the deduped bump subjects
-# in it with the prefix stripped, oldest first.
+# Resolves $$range and $$subjects: the window, and the bump subjects in it
+# with the prefix stripped, one per dependency (its newest bump), ordered by
+# each dependency's first bump. A dependency is the subject with its
+# versions removed: "spruce to v1.35.29" and "foo from 1.2 to 1.3" key on
+# "spruce" and "foo", so repeated bumps of one dependency collapse.
 $(_HIDE)CHANGELOG_DEPS_SCAN = \
 	since='$(CHANGELOG_DEPS_SINCE)'; \
 	[ -n "$$since" ] || since=$$(git describe --tags --match 'v[0-9]*' --match 'v-[0-9]*' --abbrev=0 2>/dev/null || true); \
 	range=$${since:+$$since..}HEAD; \
 	subjects=$$(git log --reverse --no-merges --format='%s' --grep='$(CHANGELOG_DEPS_GREP)' "$$range" -- 2>/dev/null \
 		| sed -E 's/^[^:]*: *(bump )?//I' \
-		| awk 'NF && !seen[$$0]++')
+		| awk 'NF { k = $$0; sub(/ from [^ ]+/, "", k); sub(/ to v?[0-9][^ ]*( and v?[0-9][^ ]*)*/, "", k); \
+			if (!(k in last)) order[++n] = k; last[k] = $$0 } \
+			END { for (i = 1; i <= n; i++) print last[order[i]] }')
 
 # Writes a DRAFT, one bump per clause — rewrite it into prose before the
 # release. Filed under Chores because that is where dependency work belongs;
