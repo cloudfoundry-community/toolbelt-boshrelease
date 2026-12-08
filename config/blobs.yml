@@ -106,9 +106,9 @@ redis/redis-7.2.17.tar.gz:
   size: 3412620
   object_id: 7759dcf3-a13e-4237-6d77-5b6102e00c7f
   sha: sha256:07c679c013fd82513299733bddf91999bbbc830351ec9ea985a533b09a595d76
-safe/safe-linux-amd64:
+safe/safe-1.27.0-linux-amd64:
   size: 15572004
-  object_id: 481afdc4-1a21-4eaa-50f2-6c9aa12da5d7
+  object_id: d60eb019-cd80-4b52-6fd7-d457c14049f8
   sha: sha256:876fbbdb5f69634f64d0d6342f290ceb7a781f252e6f098d3bd512bc96231437
 screen/screen-5.0.3.tar.gz:
   size: 892491
