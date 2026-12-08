@@ -2,5 +2,6 @@
 name: toolbelt-jq
 dependencies: []
 files:
-    # https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-amd64
-  - jq/jq-1.8.2-linux-amd64
+    # https://github.com/jqlang/jq/releases
+    # (the CI jq job replaces it with each new release)
+  - jq/jq-*linux-amd64

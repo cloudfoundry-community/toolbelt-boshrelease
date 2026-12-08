@@ -4,7 +4,7 @@ set -u # report the usage of uninitialized variables
 # link: https://github.com/cloudfoundry/cli/releases
 # toolbelt-cf
 # 	- cf7 version:	7.8.0
-# 	- cf8 version:	8.19.0
+# 	- cf8: the latest 8.x, kept current by the CI cf8 job
 
 
 # Detect # of CPUs so make jobs can be parallelized
@@ -22,7 +22,7 @@ cp cf7 ${BOSH_INSTALL_TARGET}/bin &&
 chmod 755 ${BOSH_INSTALL_TARGET}/bin/cf7) || exit 1
 
 (
-tar -xzf cf-cli/cf8-cli_8.19.0_linux_x86-64.tgz cf8 &&
+tar -xzf cf-cli/cf8-cli_*_linux_x86-64.tgz cf8 &&
 cp cf8 ${BOSH_INSTALL_TARGET}/bin &&
 chmod 755 ${BOSH_INSTALL_TARGET}/bin/cf8) || exit 1
 
