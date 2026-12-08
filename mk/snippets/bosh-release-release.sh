@@ -38,8 +38,12 @@ prefix=${TAG_PREFIX:-v}
 
 # Clean release tags only — vX.Y.Z or vX.Y.Z-rc.N — so a stray tag
 # (v4.0.0.rc1, a nightly) never becomes a base or a match.
+#
+# Not expr: with a \( \) group expr prints the group, and GNU expr exits 1
+# when that is empty — every final tag on Linux — while BSD expr exits 0.
 is_release_tag() {
-    expr "${1#"$prefix"}" : '[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\(-rc\.[0-9][0-9]*\)\{0,1\}$' > /dev/null
+    case $1 in "$prefix"[0-9]*) ;; *) return 1 ;; esac
+    printf '%s\n' "${1#"$prefix"}" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$'
 }
 is_kind() {   # <tag> <kind>
     is_release_tag "$1" || return 1
@@ -50,7 +54,9 @@ is_kind() {   # <tag> <kind>
 kind=${1:-}
 case "$kind" in
     base)
-        for t in $(git tag --merged HEAD --sort=-v:refname --sort=-creatordate --list "${prefix}[0-9]*"); do
+        # Newest first; tags made in the same second go by version, with
+        # X.Y.Z-rc.N below X.Y.Z (git ranks the suffixed one higher otherwise).
+        for t in $(git -c versionsort.suffix=-rc. tag --merged HEAD --sort=-v:refname --sort=-creatordate --list "${prefix}[0-9]*"); do
             is_release_tag "$t" && { echo "$t"; exit 0; }
         done
         exit 0 ;;
@@ -151,7 +157,7 @@ body=$($M changelog-assemble CHANGELOG_DIR="$tmp/cl")
 out=$($M bump "$kind" DRYRUN=yes BUMP_BASE_CMD="sh '$self' base")
 tag=${out##* -> }
 version=${tag#"$prefix"}
-is_kind "$tag" "$kind" || die "bump produced '$tag', not a $kind version"
+is_kind "$tag" "$kind" || die "bump produced '$tag', not a $kind version (is a ${prefix}X.Y.Z tag reachable from HEAD?)"
 url="https://github.com/$owner/$repo/releases/download/$tag/$name-$version.tgz"
 source_sha=$(git rev-parse HEAD)
 
