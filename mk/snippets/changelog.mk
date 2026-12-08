@@ -6,8 +6,8 @@
 #                            layout on stdout (empty when there are none)
 #   make changelog-sweep     git rm the fragments after a release
 #   make changelog-check     Fail if any fragment is malformed or a stub
-#   make changelog-deps      Draft the dependency fragment from the bot's
-#                            commits since the last release tag
+#   make changelog-deps      Write the dependency fragment (a table) from
+#                            the bump commits since the last release tag
 #   make changelog-deps-check  Report how many of those have landed, and
 #                            warn when no fragment mentions any
 #
@@ -109,34 +109,23 @@ changelog-check:
 # Both see only what has LANDED on this branch. A bump sitting in an open
 # PR is not counted.
 
-# Resolves $$range and $$subjects: the window, and the bump subjects in it
-# with the prefix stripped, one per dependency (its newest bump), ordered by
-# each dependency's first bump. A dependency is the subject with its
-# versions removed: "spruce to v1.35.29" and "foo from 1.2 to 1.3" key on
-# "spruce" and "foo", so repeated bumps of one dependency collapse.
-$(_HIDE)CHANGELOG_DEPS_SCAN = \
-	since='$(CHANGELOG_DEPS_SINCE)'; \
-	[ -n "$$since" ] || since=$$(git describe --tags --match 'v[0-9]*' --match 'v-[0-9]*' --abbrev=0 2>/dev/null || true); \
-	range=$${since:+$$since..}HEAD; \
-	subjects=$$(git log --reverse --no-merges --format='%s' --grep='$(CHANGELOG_DEPS_GREP)' "$$range" -- 2>/dev/null \
-		| sed -E 's/^[^:]*: *(bump )?//I' \
-		| awk 'NF { k = $$0; sub(/ from [^ ]+/, "", k); sub(/ to v?[0-9][^ ]*( and v?[0-9][^ ]*)*/, "", k); \
-			if (!(k in last)) order[++n] = k; last[k] = $$0 } \
-			END { for (i = 1; i <= n; i++) print last[order[i]] }')
+# The table: one row per dependency version, see changelog-deps.sh.
+$(_HIDE)CHANGELOG_DEPS_TABLE = \
+	table=$$(sh '$($(_HIDE)CHANGELOG_SH)/changelog-deps.sh' -g '$(CHANGELOG_DEPS_GREP)' \
+		$(if $(CHANGELOG_DEPS_SINCE),-s '$(CHANGELOG_DEPS_SINCE)')); \
+	rows=$$(test -n "$$table" && echo "$$table" | tail -n +3 | wc -l | tr -d ' ' || echo 0)
 
-# Writes a DRAFT, one bump per clause — rewrite it into prose before the
-# release. Filed under Chores because that is where dependency work belongs;
-# a security bump usually wants moving to [Security Updates] by hand.
+# Writes the dependency fragment: a list item, then the table. Filed under
+# Chores because that is where dependency work belongs; a security bump
+# usually wants its own line in [Security Updates] as well.
 changelog-deps:
 	@set -e; \
-	$($(_HIDE)CHANGELOG_DEPS_SCAN); \
-	if [ -z "$$subjects" ]; then echo "$(CHANGELOG_DIR): no dependency bumps in $$range"; exit 0; fi; \
+	$($(_HIDE)CHANGELOG_DEPS_TABLE); \
+	if [ "$$rows" -eq 0 ]; then echo "$(CHANGELOG_DIR): no dependency bumps since the last release"; exit 0; fi; \
 	file=$$($(MAKE) --no-print-directory changelog-new CHANGELOG_SLUG='$(CHANGELOG_DEPS_SLUG)'); \
-	{ echo '[$(CHANGELOG_DEPS_SECTION)]'; \
-	  printf -- '- Dependency updates: %s.\n' "$$(echo "$$subjects" | paste -sd ';' - | sed 's/;/; /g')"; \
-	} > "$$file"; \
+	{ echo '[$(CHANGELOG_DEPS_SECTION)]'; echo '- Dependency updates:'; echo; echo "$$table"; } > "$$file"; \
 	echo "$$file"; \
-	echo "Drafted from $$(echo "$$subjects" | wc -l | tr -d ' ') bump(s) in $$range - edit into prose before release." >&2
+	echo "Wrote $$rows dependency update(s)." >&2
 
 # Prints the count unconditionally, so this doubles as an any-time status
 # command: "has enough dependency work piled up to be worth a build?" needs
@@ -147,18 +136,15 @@ changelog-deps:
 # changes, reverts and the bumps themselves; a gate with that false-positive
 # rate gets routed around rather than obeyed.
 #
-# "Covered" is a loose text match, not an exact one against the subjects:
-# changelog-deps writes a draft meant to be rewritten, and prose that no
-# longer quotes the raw subjects would otherwise warn on every well-curated
-# release. The cost is that a dependency fragment left over from an
+# "Covered" is a loose text match, not an exact one against the subjects,
+# so a fragment written by hand in prose counts too. The cost is that a dependency fragment left over from an
 # already-published window silences the report for the current one —
 # changelog-sweep after each release is what prevents that.
 changelog-deps-check:
 	@set -e; \
-	$($(_HIDE)CHANGELOG_DEPS_SCAN); \
-	n=$$(test -n "$$subjects" && echo "$$subjects" | wc -l | tr -d ' ' || echo 0); \
-	echo "$(CHANGELOG_DIR): $$n dependency bump(s) in $$range"; \
-	[ "$$n" -gt 0 ] || exit 0; \
+	$($(_HIDE)CHANGELOG_DEPS_TABLE); \
+	echo "$(CHANGELOG_DIR): $$rows dependency update(s) since the last release"; \
+	[ "$$rows" -gt 0 ] || exit 0; \
 	files=$$($($(_HIDE)CHANGELOG_FIND)); \
 	if [ -n "$$files" ] && echo "$$files" | xargs grep -qiE 'depend|bump' 2>/dev/null; then exit 0; fi; \
 	echo "WARNING: none of them are mentioned in any fragment, so they will not" >&2; \

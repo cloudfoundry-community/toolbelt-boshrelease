@@ -14,10 +14,12 @@ f912051415283ca700489eefa58af3adfb85647d5924c86e0fa9974522c98012  bosh-release.m
 70a23b848d62e117182694cfa05c011cf60823e020e0e3458d9009a73d12db01  bump.mk
 # file: changelog-assemble.sh  rev: 7dafe49c395f2cad49a28de1354716b14e42afa8  tag: v-0.2.0  vendored: 2026-12-06
 5d8ddaaaf16caec3eb76246822dc61df38d2fa60745529590b3c4e94f99c20e7  changelog-assemble.sh
+# file: changelog-deps.sh  rev: e8b3949a6ff8dbd28271274ce350095f54a313a2  tag: v-0.2.4  vendored: 2026-12-08
+4132124702616eb4f0dfefcd17b5e10ce84eb36dae3277432b0a0a7b7c96c729  changelog-deps.sh
 # file: changelog-new.sh  rev: 7dafe49c395f2cad49a28de1354716b14e42afa8  tag: v-0.2.0  vendored: 2026-12-06
 a8f68a5cb4f4262d2a11f986a18371c109c4f0bafed8fd0f06d293d73616ea9b  changelog-new.sh
-# file: changelog.mk  rev: 8902d56764d12b8db005aa5d85bdd466ea325f98  tag: v-0.2.2  vendored: 2026-12-08
-da9f24d88ab3850b08831b75ef6e7a495a0c361f53df2774c74db964549b4461  changelog.mk
+# file: changelog.mk  rev: e8b3949a6ff8dbd28271274ce350095f54a313a2  tag: v-0.2.4  vendored: 2026-12-08
+0f2815a5641a1e263d877c015980e88fbc3a7c50fb581541353259bec7cc8cf4  changelog.mk
 # file: gh-release.mk  rev: 7dafe49c395f2cad49a28de1354716b14e42afa8  tag: v-0.2.0  vendored: 2026-12-06
 d967b3a38f69cf17133f01f4df6f4a15b33c67169200b0227e5a3c763b7fd4a8  gh-release.mk
 # file: go-release.mk  rev: 7dafe49c395f2cad49a28de1354716b14e42afa8  tag: v-0.2.0  vendored: 2026-12-06
