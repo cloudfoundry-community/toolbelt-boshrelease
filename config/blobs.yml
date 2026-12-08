@@ -115,9 +115,9 @@ screen/screen-5.0.3.tar.gz:
   object_id: e99c6b11-235f-4d57-708c-86dc1c549593
   sha: sha256:941c98ffecdca4bff4bbd1cd6f08fbd18967353affc46521040a999dafbd39a2
 spruce/spruce-linux-amd64:
-  size: 29796619
-  object_id: 2a15b6c4-61ee-41a8-484a-f6b2ad38ef2e
-  sha: sha256:71a912eed3290a8d372242a602ddf4d9e10eb6b689ba67d8addee60ccad694f1
+  size: 29908516
+  object_id: 6bf06496-ad87-4de9-67a0-d657375b375e
+  sha: sha256:988b781e8350f4dc2cab4fc3238dc7a95f86d46099fba471acd00fb56f70ef9e
 tcptrace/tcptrace:
   size: 2983
   object_id: 0975577c-b183-4e7f-bb13-8db0f1e49361
