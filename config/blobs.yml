@@ -1,6 +1,6 @@
 boss/boss-linux-amd64:
   size: 9653586
-  object_id: 6fbd476c-ee68-4b0e-5cc7-dbe64f9cef73
+  object_id: b250824a-34c7-41cb-414e-3462e0915a4f
   sha: sha256:d282dd2bfc62b550398082df84c671c802dfa7610d05cb2a32a93069bb540fa8
 cf-cli/cf7-cli_7.8.0_linux_x86-64.tgz:
   size: 7815617
