@@ -3,4 +3,5 @@ name: toolbelt-cf
 dependencies: []
 files:
   - cf-cli/cf7-cli_7.8.0_linux_x86-64.tgz
-  - cf-cli/cf8-cli_8.19.0_linux_x86-64.tgz
+    # cf8: the CI cf8 job replaces it with each new 8.x release
+  - cf-cli/cf8-cli_*_linux_x86-64.tgz

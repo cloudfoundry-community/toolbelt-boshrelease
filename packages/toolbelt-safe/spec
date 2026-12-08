@@ -2,5 +2,6 @@
 name: toolbelt-safe
 dependencies: []
 files:
-    # https://github.com/cloudfoundry-community/safe/releases (v1.27.0)
-  - safe/safe-linux-amd64
+    # https://github.com/cloudfoundry-community/safe/releases
+    # (the CI safe job replaces it with each new release)
+  - safe/safe-*linux-amd64

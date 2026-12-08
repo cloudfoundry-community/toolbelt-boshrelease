@@ -2,5 +2,6 @@
 name: toolbelt-openbao
 dependencies: []
 files:
-    # from https://github.com/openbao/openbao/releases
-  - openbao/openbao_2.7.3_linux_amd64.tar.gz
+    # https://github.com/openbao/openbao/releases
+    # (the CI openbao job replaces it with each new release)
+  - openbao/openbao_*_linux_amd64.tar.gz
