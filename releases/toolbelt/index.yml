@@ -39,6 +39,8 @@ builds:
     version: 3.4.0
   d51b2e42-468c-47ea-b1f0-49be782f9413:
     version: 3.3.2
+  d7389cee-82e3-42c0-5dda-7eb81f596a61:
+    version: 4.1.0
   e2db03d1-b191-4ac7-9e00-ff9271a0db09:
     version: 3.2.9
   e61a92f0-a3bd-4b91-a433-93a2296c5386:

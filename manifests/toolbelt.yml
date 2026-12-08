@@ -37,6 +37,6 @@ stemcells:
 
 releases:
 - name:    toolbelt
-  version: 4.0.1
-  url:     https://github.com/cloudfoundry-community/toolbelt-boshrelease/releases/download/v4.0.1/toolbelt-4.0.1.tgz
-  sha1:    b917a6bea2e4d76adcd59b6ac92756e5fc7b3f6a
+  version: 4.1.0
+  url:     https://github.com/cloudfoundry-community/toolbelt-boshrelease/releases/download/v4.1.0/toolbelt-4.1.0.tgz
+  sha1:    1d082a0fd7c8ac2bdc0f212f6002e5df8ce6fa40
