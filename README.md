@@ -161,9 +161,12 @@ holds what has been released. `make help` lists the targets.
 - **Release notes.** Each change adds a file to `changelog.d/`; the
   notes are assembled from those files and the pipeline's blob bump
   commits.
-- **Blob bumps.** The `spruce` and `graft` jobs watch those projects'
-  GitHub releases and commit new binaries to `develop`; other tools
-  are bumped by hand.
+- **Blob bumps.** The blob jobs (`spruce`, `graft`, `boss`, `safe`,
+  `jq`, `openbao`, `nats` and `cf8`) watch those projects' GitHub
+  releases and commit each new binary to `develop`, where testflight
+  then tests it. The tools built from source, and cf7 and vault, are
+  bumped by hand. If a blob job fails because a release had no files
+  attached yet, re-run it.
 - **Pipeline.** `ci/settings.yml` holds this release's settings and
   `ci/pipeline.yml` the shared structure; `ci/repipe` merges them and
   sets the pipeline.
