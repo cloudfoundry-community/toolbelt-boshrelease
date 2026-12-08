@@ -18,9 +18,9 @@ graft/graft_1.49.1_linux_amd64.tar.gz:
   size: 11067088
   object_id: 80d32acd-964a-4e4a-5d85-31453b326ec1
   sha: sha256:a3ab87a79b57e7fc43a7e6ae84d4453545b61e38709e92fe7c342806daa5eb55
-jq/jq-1.8.2-linux-amd64:
+jq/jq-linux-amd64:
   size: 2267912
-  object_id: ffd55266-e9e5-40f0-6243-fb2728e0ccbb
+  object_id: 22c79fd2-5c10-4d00-5dd0-4ff660e4abad
   sha: sha256:b1c22172dd303f3be49e935aa56aa48a8b7a46e0bc838b4997d3bb451495870f
 mysql/mariadb-11.8.10.tar.gz:
   size: 230680570
