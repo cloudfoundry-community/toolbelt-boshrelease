@@ -28,7 +28,7 @@ mysql/mariadb-11.8.10.tar.gz:
   sha: sha256:77d62a86477d5b836da960f5228eb4e13458692ab775f2ad95d55fd4a4d3b117
 nats/nats-0.5.2-linux-amd64.zip:
   size: 10273405
-  object_id: 71581107-1683-42bf-7022-445b22258080
+  object_id: 97a29190-5bc5-4dc9-715a-a28aa2ef3da3
   sha: sha256:9dddf92072bba154c11a08165718fb6ee42af1f25ce4f1bb284d2fc141abcff2
 netsniff-ng/libcli-1.10.7.tar.gz:
   size: 55713
