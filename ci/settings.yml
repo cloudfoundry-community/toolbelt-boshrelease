@@ -37,6 +37,12 @@ groups:
     jobs:
     - spruce
     - graft
+    - boss
+    - safe
+    - jq
+    - openbao
+    - nats
+    - cf8
 
 jobs:
   - name: spruce # {{{
@@ -175,6 +181,123 @@ jobs:
           link:    (( grab meta.shout.links.build ))
   # }}}
 
+  # Blob jobs for the other prebuilt tools. Each fetches only the asset
+  # its package uses, replaces the old blob, and commits "Bumped <name>
+  # to v<version>" to develop; the packages find their blob by pattern.
+  - name: boss # {{{
+    public: true
+    plan:
+    - in_parallel:
+      - { get: git, resource: git-develop }
+      - { get: boss, trigger: true, params: { globs: [boss-linux-amd64] } }
+    - &update-blob
+      task: update-blob
+      input_mapping: { blob: boss }
+      params: { BLOB_NAME: boss, BLOB_DESTINATION: boss, BLOB_CLEANUP: ^boss/ }
+      config:
+        platform: linux
+        image_resource:
+          type: docker-image
+          source:
+            repository: (( grab meta.image.name ))
+            tag:        (( grab meta.image.tag ))
+        inputs:
+        - name: git
+        - name: blob
+        outputs:
+        - name: pushme
+        run:
+          path: ./git/ci/scripts/update-blob
+        params:
+          REPO_ROOT:        git
+          REPO_OUT:         pushme
+          BLOB_DIR:         blob
+          BLOB_BINARY:      "*"
+          AWS_ACCESS_KEY:   (( grab meta.aws.access_key ))
+          AWS_SECRET_KEY:   (( grab meta.aws.secret_key ))
+          BRANCH:           (( grab meta.github.branch ))
+      on_failure: &blob-failed
+        put: notify
+        params:
+          topic:   (( concat meta.shout.topic "-$BUILD_JOB_NAME" ))
+          message: blob ingestion job '$BUILD_JOB_NAME' failed.
+          ok:      no
+          link:    (( grab meta.shout.links.build ))
+    - &push-blob
+      put: git-develop
+      params:
+        rebase: true
+        repository: pushme/git
+      on_success:
+        put: notify
+        params:
+          topic:   (( concat meta.shout.topic "-$BUILD_JOB_NAME" ))
+          message: blob ingestion job '$BUILD_JOB_NAME' succeeded.
+          ok:      yes
+          link:    (( grab meta.shout.links.build ))
+      on_failure: *blob-failed
+  # }}}
+
+  - name: safe # {{{
+    public: true
+    plan:
+    - in_parallel:
+      - { get: git, resource: git-develop }
+      - { get: safe, trigger: true, params: { globs: [safe-*-linux-amd64] } }
+    - <<: *update-blob
+      input_mapping: { blob: safe }
+      params: { BLOB_NAME: safe, BLOB_DESTINATION: safe, BLOB_CLEANUP: ^safe/ }
+    - *push-blob
+  # }}}
+
+  - name: jq # {{{
+    public: true
+    plan:
+    - in_parallel:
+      - { get: git, resource: git-develop }
+      - { get: jq, trigger: true, params: { globs: [jq-linux-amd64] } }
+    - <<: *update-blob
+      input_mapping: { blob: jq }
+      params: { BLOB_NAME: jq, BLOB_DESTINATION: jq, BLOB_CLEANUP: ^jq/ }
+    - *push-blob
+  # }}}
+
+  - name: openbao # {{{
+    public: true
+    plan:
+    - in_parallel:
+      - { get: git, resource: git-develop }
+      - { get: openbao, trigger: true, params: { globs: [openbao_*_linux_amd64.tar.gz] } }
+    - <<: *update-blob
+      input_mapping: { blob: openbao }
+      params: { BLOB_NAME: openbao, BLOB_DESTINATION: openbao, BLOB_CLEANUP: ^openbao/ }
+    - *push-blob
+  # }}}
+
+  - name: nats # {{{
+    public: true
+    plan:
+    - in_parallel:
+      - { get: git, resource: git-develop }
+      - { get: nats, trigger: true, params: { globs: [nats-*-linux-amd64.zip] } }
+    - <<: *update-blob
+      input_mapping: { blob: nats }
+      params: { BLOB_NAME: nats, BLOB_DESTINATION: nats, BLOB_CLEANUP: ^nats/ }
+    - *push-blob
+  # }}}
+
+  - name: cf8 # {{{
+    public: true
+    plan:
+    - in_parallel:
+      - { get: git, resource: git-develop }
+      - { get: cf8, trigger: true, params: { globs: [cf8-cli_*_linux_x86-64.tgz] } }
+    - <<: *update-blob
+      input_mapping: { blob: cf8 }
+      params: { BLOB_NAME: cf8, BLOB_DESTINATION: cf-cli, BLOB_CLEANUP: ^cf-cli/cf8- }
+    - *push-blob
+  # }}}
+
 resources:
   - name: spruce # {{{
     type: github-release
@@ -192,3 +315,52 @@ resources:
       access_token: (( grab meta.github.access_token ))
   # }}}
 
+  - name: boss # {{{
+    type: github-release
+    source:
+      user: blacksmith-community
+      repository: boss
+      access_token: (( grab meta.github.access_token ))
+  # }}}
+
+  - name: safe # {{{
+    type: github-release
+    source:
+      user: cloudfoundry-community
+      repository: safe
+      access_token: (( grab meta.github.access_token ))
+  # }}}
+
+  - name: jq # {{{
+    type: github-release
+    source:
+      user: jqlang
+      repository: jq
+      tag_filter: jq-(.*)
+      access_token: (( grab meta.github.access_token ))
+  # }}}
+
+  - name: openbao # {{{
+    type: github-release
+    source:
+      user: openbao
+      repository: openbao
+      access_token: (( grab meta.github.access_token ))
+  # }}}
+
+  - name: nats # {{{
+    type: github-release
+    source:
+      user: nats-io
+      repository: natscli
+      access_token: (( grab meta.github.access_token ))
+  # }}}
+
+  - name: cf8 # {{{
+    type: github-release
+    source:
+      user: cloudfoundry
+      repository: cli
+      tag_filter: v(8\..*)
+      access_token: (( grab meta.github.access_token ))
+  # }}}
