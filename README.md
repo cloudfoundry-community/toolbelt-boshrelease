@@ -12,6 +12,9 @@ the heart of the issue.
 
 But first, you need a Toolbelt.
 
+Toolbelt is tested on the Ubuntu Jammy (22.04), Noble (24.04) and
+Resolute (26.04) stemcells.
+
 
 Using the Toolbelt
 ------------------
@@ -19,8 +22,7 @@ Using the Toolbelt
 To outfit your BOSH VMs with awesome tools, first upload Toolbelt
 to your BOSH director:
 
-    bosh target https://192.168.50.4:25555
-    bosh upload-release https://bosh.io/d/github.com/cloudfoundry-community/toolbelt-boshrelease
+    bosh -e my-director upload-release https://bosh.io/d/github.com/cloudfoundry-community/toolbelt-boshrelease
 
 Then, add the desired `toolbelt-*` templates to your releases:
 
@@ -64,65 +66,110 @@ Tools On The Belt
 The following `toolbelt-*` jobs exist:
 
 - `toolbelt-boss` - The Blacksmith CLI, [boss][boss]
-- `toolbelt-cf` - The Cloud Foundry CLI, [cf][cf] (ships cf7 7.7.12 and cf8 8.8.0; `cf` symlinks to cf8)
+- `toolbelt-cf` - The Cloud Foundry CLI, [cf][cf] (ships cf7 7.8.0 and cf8 8.19.0; `cf` symlinks to cf8)
 - `toolbelt-cfdot` - This diego tool now ships with the diego bosh release [cfdot][cfdot].  [cfdot usage documentation][cfdot-usage].
 - `toolbelt-gaol` - [A CLI for Garden][gaol] (DEPRECATED: unmaintained since 2018)
 - `toolbelt-jq` - [jq][jq], it's sed for JSON.
-- `toolbelt-mysql-client` - The [MariaDB CLI][mysql].
-- `toolbelt-nats` - A utility for interacting with a NATS messagebus.
-- `toolbelt-netsniff-ng` - The excellent [netsniff-ng][netsniff-ng] suite of networking diagnostics tools.  **LONG COMPILE TIMES**
+- `toolbelt-mysql-client` - The [MariaDB CLI][mysql] (11.8).
+- `toolbelt-nats` - The [NATS CLI][nats], for interacting with a NATS messagebus.
+- `toolbelt-netsniff-ng` - The excellent [netsniff-ng][netsniff-ng] suite of networking diagnostics tools:
+  netsniff-ng, trafgen, mausezahn, curvetun, bpfc and ifpps (flowtop and
+  astraceroute need libGeoIP, which is not included).  **LONG COMPILE TIMES**
 - `toolbelt-nload` - [nload][nload] Displays the current network usage
 - `toolbelt-nmap` - Network exploration tool and security scanner, [nmap][nmap].
-- `toolbelt-psql` - The [PostgreSQL CLI][psql] (ships psql16 16.13 and psql18 18.3; `psql` symlinks to psql16).
-- `toolbelt-redis` - The [Redis CLI][redis].
+- `toolbelt-openbao` - The [OpenBao CLI][openbao] (`bao`), the open-source fork of Vault.
+- `toolbelt-psql` - The [PostgreSQL CLI][psql] (ships psql16 16.16 and psql18 18.7; `psql` symlinks to psql16).
+- `toolbelt-redis` - The [Redis CLI][redis] (7.2).
 - `toolbelt-safe` - [safe][safe] is an alternate client for Vault.
 - `toolbelt-screen` - [screen][screen] Screen is a full-screen window manager that multiplexes a physical terminal between several processes.
-- `toolbelt-spruce` - [Spruce][spruce] is a YAML templating tool.
+- `toolbelt-spruce` - [Spruce][spruce] is a YAML templating tool. `spruce` runs
+  [graft][graft], a spruce-compatible fork; the original is `spruce-orig`.
+  Set the `toolbelt.spruce` property to `spruce` (or run
+  `sudo spruce-select spruce`) to make `spruce` run the original again.
 - `toolbelt-tcptrace` - Colorized tcpdump packet captures.
 - `toolbelt-tree` - Produce tree-based directory listings.
 - `toolbelt-tshark` - Terminal-mode [Wireshark][tshark], for analyzing network protocols at a higher level.  **LONG COMPILE TIMES**
-- `toolbelt-vault` - The [Vault CLI][vault], from Hashicorp.
+- `toolbelt-valkey` - The [Valkey CLI][valkey], the open-source fork of Redis.
+- `toolbelt-vault` - The [Vault CLI][vault], from Hashicorp (1.14).
 
 There are some special _meta_-packages that provide subsets of the
 above tools, as groups:
 
-- `toolbelt-everything` - Literally, everything.
-- `toolbelt-quick` - Just the stuff that compiles quickly (i.e. not netsniff-ng or tshark).
+- `toolbelt-everything` - Everything except netsniff-ng; add the
+  `toolbelt-netsniff-ng` job as well if you want it.
+- `toolbelt-quick` - Pre-built binaries plus the Redis CLI: no tshark,
+  netsniff-ng or database clients.
 
 
 Compilation Times
 -----------------
 
 Some packages build from source and take significant time on first
-deploy (measured on the Jammy stemcell compilation VM):
+deploy. Measured on a vSphere compilation VM, once per stemcell (Jammy,
+Noble and Resolute):
 
-| Package              | Compile Time |
-|----------------------|--------------|
-| toolbelt-tshark      | ~27 min      |
-| toolbelt-psql        | ~10 min      |
-| toolbelt-mysql-client| ~5 min       |
-| toolbelt-nmap        | ~5 min       |
-| toolbelt-netsniff-ng | long         |
-| toolbelt-quick       | seconds      |
+| Package               | Compile time |
+|-----------------------|--------------|
+| toolbelt-tshark       | 31-38 min    |
+| toolbelt-netsniff-ng  | 11-14 min    |
+| toolbelt-mysql-client | 10-14 min    |
+| toolbelt-psql         | 9-12 min     |
+| toolbelt-nmap         | 5-6 min      |
+| toolbelt-valkey       | 4-5 min      |
+| toolbelt-redis        | 4 min        |
+| toolbelt-screen       | 2-3 min      |
 
-Packages that install pre-built binaries (jq, safe, spruce, vault,
-boss, cf, redis, tree, etc.) take only seconds to install. BOSH caches
-compiled packages, so subsequent deploys reuse the cache unless the
-package spec changes.
+nload and tree also build from source, in a minute or two. The
+packages that install pre-built binaries (boss, cf, gaol, jq, nats,
+openbao, safe, spruce, tcptrace, vault) take a minute or two each,
+mostly VM startup. BOSH caches compiled packages, so later deploys
+reuse them until the package changes.
 
 
-Playing on BOSH-lite
---------------------
+Trying it out
+-------------
 
-You can create a small, working manifest file from this git
-repository:
+With the release uploaded (above), `manifests/toolbelt.yml` deploys
+two Jammy VMs: one with `toolbelt-everything` and one with
+`toolbelt-quick`:
 
     git clone https://github.com/cloudfoundry-community/toolbelt-boshrelease
     cd toolbelt-boshrelease
-    ./templates/make_manifest warden
-    bosh -n deploy
+    bosh -e my-director -d toolbelt deploy manifests/toolbelt.yml
 
 Then, you can `bosh ssh` and see what it is like using Toolbelt!
+
+
+Development and Releases
+------------------------
+
+Work lands on the `develop` branch through pull requests; `main`
+holds what has been released. `make help` lists the targets.
+
+- **Testflight.** Every push to `develop` runs the `testflight` job
+  in the Concourse pipeline (`ci/`): it builds a dev release, deploys
+  `ci/manifest.yml` on the Jammy, Noble and Resolute stemcells, and
+  tears it down. `make testflight` does the same against the BOSH
+  director in your environment.
+- **Release candidates.** The `rc` job (or `make release rc`) cuts a
+  tagged GitHub prerelease from `develop`.
+- **Final releases.** Merge `develop` into `main` with a merge commit,
+  then run the `final` job (or `make release final` on `main`). The
+  `final` job runs only once `main`'s tree has passed testflight. The
+  `*-skip-testflight` jobs cut the same releases without that check,
+  and the release notes say so.
+- **Release notes.** Each change adds a file to `changelog.d/`; the
+  notes are assembled from those files and the pipeline's blob bump
+  commits.
+- **Blob bumps.** The blob jobs (`spruce`, `graft`, `boss`, `safe`,
+  `jq`, `openbao`, `nats` and `cf8`) watch those projects' GitHub
+  releases and commit each new binary to `develop`, where testflight
+  then tests it. The tools built from source, and cf7 and vault, are
+  bumped by hand. If a blob job fails because a release had no files
+  attached yet, re-run it.
+- **Pipeline.** `ci/settings.yml` holds this release's settings and
+  `ci/pipeline.yml` the shared structure; `ci/repipe` merges them and
+  sets the pipeline.
 
 
 [boss]:        https://github.com/blacksmith-community/boss
@@ -132,13 +179,17 @@ Then, you can `bosh ssh` and see what it is like using Toolbelt!
 [gaol]:        https://github.com/contraband/gaol
 [jq]:          https://jqlang.github.io/jq/
 [mysql]:       https://mariadb.org/
+[nats]:        https://github.com/nats-io/natscli
 [netsniff-ng]: http://netsniff-ng.org/
 [nload]:       http://www.roland-riegel.de/nload/
 [nmap]:        https://nmap.org/
+[openbao]:     https://openbao.org/
 [psql]:        https://www.postgresql.org/
 [redis]:       https://redis.io/
 [safe]:        https://github.com/cloudfoundry-community/safe
 [screen]:      https://www.gnu.org/software/screen/
 [spruce]:      https://github.com/geofffranks/spruce
+[graft]:       https://github.com/fivetwenty-io/graft
 [tshark]:      https://www.wireshark.org/
+[valkey]:      https://valkey.io/
 [vault]:       https://www.vaultproject.io/

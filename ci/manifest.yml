@@ -11,6 +11,7 @@ instance_groups:
     jobs:
       - { name: toolbelt,            release: toolbelt }
       - { name: toolbelt-everything, release: toolbelt }
+      - { name: toolbelt-netsniff-ng, release: toolbelt }
 
   - name: quick
     instances: 1

@@ -2,4 +2,6 @@
 name: toolbelt-nats
 dependencies: []
 files:
-  - nats/nats-0.4.0-linux-amd64.zip
+    # https://github.com/nats-io/natscli/releases
+    # (the CI nats job replaces it with each new release)
+  - nats/nats-*-linux-amd64.zip

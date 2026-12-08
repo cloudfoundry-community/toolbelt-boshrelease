@@ -1,31 +1,35 @@
 boss/boss-linux-amd64:
   size: 9653586
-  object_id: 6fbd476c-ee68-4b0e-5cc7-dbe64f9cef73
+  object_id: b250824a-34c7-41cb-414e-3462e0915a4f
   sha: sha256:d282dd2bfc62b550398082df84c671c802dfa7610d05cb2a32a93069bb540fa8
 cf-cli/cf7-cli_7.8.0_linux_x86-64.tgz:
   size: 7815617
   object_id: 6bc187e4-b507-4823-5c02-437ac519f29a
   sha: sha256:a663907f7a7ad193b6e3d3e7af7f916925f9e6e21a6a500e4711a46413aa1e74
-cf-cli/cf8-cli_8.18.3_linux_x86-64.tgz:
-  size: 9765051
-  object_id: 15e2acd1-da01-4ff9-4c7c-98a7a2dc90ea
-  sha: sha256:8942e2c3c98e83c7e14edbce939876bba7ff12a26f0f722c5aa5b079d357d50b
+cf-cli/cf8-cli_8.19.0_linux_x86-64.tgz:
+  size: 9877102
+  object_id: f8555086-d18e-4ae6-5f9a-fa36a253460b
+  sha: sha256:98268ab3134bb3a1c97ffce797b4e6d35590a82e006cd098ad7a29f0a5cae7d8
 gaol/gaol-linux64:
   size: 8700442
   object_id: 6176383a-4259-4974-7ab8-7ca840f104c3
   sha: sha256:ee37a2dfc8ffc3c3b0a7480bb9c4ec2813f37a6abcf0b5a4764cf357963e6482
-jq/jq-1.8.1-linux-amd64:
-  size: 2255816
-  object_id: acf22495-3aac-41c4-6869-33be56c388e0
-  sha: sha256:020468de7539ce70ef1bceaf7cde2e8c4f2ca6c3afb84642aabc5c97d9fc2a0d
-mysql/mariadb-11.8.7.tar.gz:
-  size: 119377507
-  object_id: 2ef0552a-88e8-425a-6bf6-1a913c655015
-  sha: sha256:1a23a21549ce6e4803f0f149159e5c76b925f6fa4c955a4064f9c472b4b79a05
-nats/nats-0.4.0-linux-amd64.zip:
-  size: 9609864
-  object_id: 07349793-96cb-46fd-7910-62d5960e4ab4
-  sha: sha256:8dbd437c826b953dbd7432cf890ef22ba3c33dccc3dce5e71b3e8d055427849c
+graft/graft_1.49.1_linux_amd64.tar.gz:
+  size: 11067088
+  object_id: 80d32acd-964a-4e4a-5d85-31453b326ec1
+  sha: sha256:a3ab87a79b57e7fc43a7e6ae84d4453545b61e38709e92fe7c342806daa5eb55
+jq/jq-linux-amd64:
+  size: 2267912
+  object_id: 22c79fd2-5c10-4d00-5dd0-4ff660e4abad
+  sha: sha256:b1c22172dd303f3be49e935aa56aa48a8b7a46e0bc838b4997d3bb451495870f
+mysql/mariadb-11.8.10.tar.gz:
+  size: 230680570
+  object_id: b8977240-bf17-4fa3-79de-655c8050d9cb
+  sha: sha256:77d62a86477d5b836da960f5228eb4e13458692ab775f2ad95d55fd4a4d3b117
+nats/nats-0.5.2-linux-amd64.zip:
+  size: 10273405
+  object_id: 97a29190-5bc5-4dc9-715a-a28aa2ef3da3
+  sha: sha256:9dddf92072bba154c11a08165718fb6ee42af1f25ce4f1bb284d2fc141abcff2
 netsniff-ng/libcli-1.10.7.tar.gz:
   size: 55713
   object_id: 3385619c-a44f-4f1e-725d-9157a9718192
@@ -38,78 +42,82 @@ netsniff-ng/libnet-1.3.tar.gz:
   size: 595500
   object_id: 52312d3f-975d-46b4-4041-0d089c11093c
   sha: 0afd4169eb6be42f5e2a805b5370e1f881d45969
-netsniff-ng/libnetfilter_conntrack-1.0.9.tar.bz2:
-  size: 373177
-  object_id: abb028f0-75fe-4f6d-6372-11ab35863f9d
-  sha: 5e27ae89897080aa83eb32b836c4fbe16920db29
+netsniff-ng/libnetfilter_conntrack-1.1.1.tar.xz:
+  size: 313396
+  object_id: c8422cc4-f818-4eaa-688b-b51b555d9255
+  sha: sha256:769d3eaf57fa4fbdb05dd12873b6cb9a5be7844d8937e222b647381d44284820
 netsniff-ng/libnfnetlink-1.0.2.tar.bz2:
   size: 298844
   object_id: 3262cbd6-cc41-46bd-70da-22b23845cbd1
   sha: 1fc7023b970ac59410bc60120db9371c2946ff4f
-netsniff-ng/libnl-3.10.0.tar.gz:
-  size: 1116186
-  object_id: f45444a4-ec0a-4ab6-7fd5-ac134d841e65
-  sha: 1f35bba8516952d9043f0dac27219fdb0452570d
-netsniff-ng/libpcap-1.10.5.tar.gz:
-  size: 974772
-  object_id: dc7031db-10c8-43be-7455-acf4e58b7a2b
-  sha: 6a29bce449ef75001627224f7c7b71ed51e3d84e
-netsniff-ng/libsodium-1.0.20.tar.gz:
-  size: 1925167
-  object_id: 6e079335-5dc4-403d-7dcb-3900bed17954
-  sha: e37f50e66b4b90957cfef5792c6af6abf27ae9c6
-netsniff-ng/ncurses-6.5.tar.gz:
-  size: 3688489
-  object_id: 3dc0f960-e60f-472b-7e37-4f63f71babd5
-  sha: cde3024ac3f9ef21eaed6f001476ea8fffcaa381
-netsniff-ng/netsniff-ng-0.6.8.tar.gz:
-  size: 803566
-  object_id: e77f4b4b-b6fc-4c6e-59fe-6b70d834755c
-  sha: 07805b53ec197eeb8dd521c1afb1fd6089a385a5
-netsniff-ng/userspace-rcu-0.14.1.tar.bz2:
-  size: 669999
-  object_id: 2467e42b-997f-453d-4698-d672eb8ca1a3
-  sha: 046ea027b60ce0da483fd26be0975e38b766e018
+netsniff-ng/libnl-3.12.0.tar.gz:
+  size: 1191546
+  object_id: 1ace55f9-a100-4a6c-5127-abf34205201c
+  sha: sha256:fc51ca7196f1a3f5fdf6ffd3864b50f4f9c02333be28be4eeca057e103c0dd18
+netsniff-ng/libpcap-1.11.1.tar.gz:
+  size: 1074483
+  object_id: 38d53e38-b185-433f-4c5a-db4fc29ebed0
+  sha: sha256:7985b1d20ff82c1e384115038046e0b15034648c6f45c92e08601d4ee1b369ed
+netsniff-ng/libsodium-1.0.22.tar.gz:
+  size: 2008529
+  object_id: 2283294d-be7e-41b1-5c46-83e9c94c657c
+  sha: sha256:adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349
+netsniff-ng/ncurses-6.6.tar.gz:
+  size: 3791150
+  object_id: af320b73-a4d6-4351-5e60-18c6dce922a3
+  sha: sha256:355b4cbbed880b0381a04c46617b7656e362585d52e9cf84a67e2009b749ff11
+netsniff-ng/netsniff-ng-0.6.9.tar.gz:
+  size: 804365
+  object_id: 0094a093-1c1e-4c6f-7095-249025296a69
+  sha: sha256:6a15bd176457d7f08ad19bb0b8f01cbe83d22231d6ecfe8e89b228a36b74dac9
+netsniff-ng/pkgconf-3.0.11.tar.xz:
+  size: 429908
+  object_id: b549325e-67e3-454d-4a8e-c7189bc3fccd
+  sha: sha256:d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4
+netsniff-ng/userspace-rcu-0.15.7.tar.bz2:
+  size: 687049
+  object_id: 9cdbc955-732b-4088-47dc-63d0eaddc92f
+  sha: sha256:2556b83adc0f9b3ac8024e613e17d014d04c4c49110604ce55fcb14eae32edd3
 nload/nload-0.7.4.tar.gz:
   size: 151005
   object_id: fe9d2165-bca8-48ff-6f88-79b628070039
   sha: bb0a168c93c588ad4fd5e3a653b3620b79ada1e8
-nmap/nmap-7.99.tar.bz2:
-  size: 13036588
-  object_id: 166b9e1b-d557-4485-5a47-c604bce92ba8
-  sha: sha256:df512492ffd108e53a27a06f26d8635bbe89e0e569455dc8ffef058c035d51b2
-openbao/bao_2.5.4_Linux_x86_64.tar.gz:
-  size: 72596286
-  object_id: 181dbbcd-989c-41bf-4ff3-23a988927559
-  sha: sha256:7690853adccaf9bc413768e6bfed4d0ac5222b67f808ba71af0930189f22f94f
-postgresql/postgresql-16.14.tar.gz:
-  size: 33046588
-  object_id: 44ab9f49-e020-4b33-647a-b9ddb0707fcf
-  sha: sha256:ca18d43510bbb09a271383e1aa705b05b76bc8e9400f9857178ba8ec54cf461a
-postgresql/postgresql-18.4.tar.gz:
-  size: 29477735
-  object_id: 03df9da8-ca12-48c5-7714-efbaa0664d38
-  sha: sha256:450aa8f2da06c46f8221916e82ae06b04fb1040f8f00643dbf8b7d663caac0b9
-python/Python-3.14.2.tgz:
-  size: 30601597
-  object_id: ae7aff70-bfec-4130-552d-8f305502fc64
-  sha: sha256:c609e078adab90e2c6bacb6afafacd5eaf60cd94cf670f1e159565725fcd448d
-redis/redis-7.2.7.tar.gz:
-  size: 3394075
-  object_id: c9ad80e7-8902-4e7f-7623-bd7e3aa54ff8
-  sha: sha256:72c081e3b8cfae7144273d26d76736f08319000af46c01515cad5d29765cead5
-safe/safe-linux-amd64:
-  size: 10378351
-  object_id: 7335d7db-5f9a-4171-40ac-5fd9ce134e56
-  sha: 7dd24619a4d2f1468cac44c918e455f679d970aa
-screen/screen-5.0.1.tar.gz:
-  size: 897507
-  object_id: 7ae7735b-23ac-4d3a-65d3-509e2ef2d4f6
-  sha: sha256:2dae36f4db379ffcd14b691596ba6ec18ac3a9e22bc47ac239789ab58409869d
+nmap/nmap-7.993.tar.bz2:
+  size: 12933292
+  object_id: 90898898-8f5a-4960-6405-02597c09b9f7
+  sha: sha256:270e55f04915bfcecb5db8feb959d4c5ba86a48c094520a4f1c07571e1c79c59
+openbao/openbao_2.7.3_linux_amd64.tar.gz:
+  size: 74960521
+  object_id: 2f0e478b-20b8-4d4b-6565-bd59c70fa9de
+  sha: sha256:131df9a21cf3dd2dff47107110b369c9974cbdaa482bcbc723b81b3403c68ecd
+postgresql/postgresql-16.16.tar.gz:
+  size: 33764287
+  object_id: 07788bed-81e5-4534-7c5d-841a3ae93532
+  sha: sha256:3e930f3366f675ab26e873d16201201f8e9b6d9bc13686e4465380271145ea2d
+postgresql/postgresql-18.7.tar.gz:
+  size: 30399584
+  object_id: 32b0bff3-1a6d-4120-6e21-256968067cdf
+  sha: sha256:19c2dc7d8520e10532d082b43c36c4d2dcc6cd9e40506c6f598e7338f84bbde7
+python/Python-3.14.10.tgz:
+  size: 31671453
+  object_id: a6698b65-aaae-4ea1-4768-2747341728da
+  sha: sha256:9e4996c19ae5a3df31f10c37723661f71d3455d73bd005f79df7098e5cc13192
+redis/redis-7.2.17.tar.gz:
+  size: 3412620
+  object_id: 7759dcf3-a13e-4237-6d77-5b6102e00c7f
+  sha: sha256:07c679c013fd82513299733bddf91999bbbc830351ec9ea985a533b09a595d76
+safe/safe-1.27.0-linux-amd64:
+  size: 15572004
+  object_id: d60eb019-cd80-4b52-6fd7-d457c14049f8
+  sha: sha256:876fbbdb5f69634f64d0d6342f290ceb7a781f252e6f098d3bd512bc96231437
+screen/screen-5.0.3.tar.gz:
+  size: 892491
+  object_id: e99c6b11-235f-4d57-708c-86dc1c549593
+  sha: sha256:941c98ffecdca4bff4bbd1cd6f08fbd18967353affc46521040a999dafbd39a2
 spruce/spruce-linux-amd64:
-  size: 29635501
-  object_id: 68ab8372-81ff-4b08-4fbc-cc314dec3bad
-  sha: sha256:d961399509c94c57f998cd3888a584a59d8fc375decac98a65eccbd14c9f41c9
+  size: 29908516
+  object_id: 6bf06496-ad87-4de9-67a0-d657375b375e
+  sha: sha256:988b781e8350f4dc2cab4fc3238dc7a95f86d46099fba471acd00fb56f70ef9e
 tcptrace/tcptrace:
   size: 2983
   object_id: 0975577c-b183-4e7f-bb13-8db0f1e49361
@@ -118,50 +126,50 @@ tree/tree-2.3.2.tgz:
   size: 70885
   object_id: 6224ecc8-6303-4368-5701-1c3037e203f6
   sha: sha256:6b941dd6cbecfb4d3250700e4d08d8e0c251488981dd4868b90d744234300e21
-tshark/c-ares-1.34.6.tar.gz:
-  size: 1017864
-  object_id: 063b5d18-f495-42c4-49d9-992cb40b9036
-  sha: sha256:912dd7cc3b3e8a79c52fd7fb9c0f4ecf0aaa73e45efda880266a2d6e26b84ef5
-tshark/glib-2.82.2.tar.xz:
-  size: 5555528
-  object_id: a2ebe5dd-ac3a-474c-5c5b-78585dd5fa6c
-  sha: sha256:ab45f5a323048b1659ee0fbda5cecd94b099ab3e4b9abf26ae06aeb3e781fd63
-tshark/libffi-3.4.6.tar.gz:
-  size: 1391684
-  object_id: 51ddef75-fca2-445b-591e-33b3132abd69
-  sha: sha256:b0dea9df23c863a7a50e825440f3ebffabd65df1497108e5d437747843895a4e
-tshark/libgcrypt-1.11.2.tar.bz2:
-  size: 4237802
-  object_id: 21f08c8d-85ab-48d7-4614-2705fad3e90b
-  sha: sha256:6ba59dd192270e8c1d22ddb41a07d95dcdbc1f0fb02d03c4b54b235814330aac
-tshark/libgpg-error-1.58.tar.bz2:
-  size: 1123899
-  object_id: f0f9d02d-8bfa-4426-646d-623d213a485c
-  sha: sha256:f943aea9a830a8bd938e5124b579efaece24a3225ff4c3d27611a80ce1260c27
-tshark/libpcap-1.10.5.tar.gz:
-  size: 974772
-  object_id: 3102fc4a-0b80-4e8d-4778-dd9a0478fa67
-  sha: sha256:37ced90a19a302a7f32e458224a00c365c117905c2cd35ac544b6880a81488f0
-tshark/meson-1.10.1.tar.gz:
-  size: 2413969
-  object_id: 522f3eae-1a75-43d2-46ee-119630b23b5d
-  sha: sha256:c42296f12db316a4515b9375a5df330f2e751ccdd4f608430d41d7d6210e4317
+tshark/c-ares-1.34.9.tar.gz:
+  size: 1083895
+  object_id: ea019b9b-3ea0-43dd-63fc-4150d32a3002
+  sha: sha256:9364b70a12eb59a06830fb488d9357f90100dff0d98b23ea3593a183d43e6f2f
+tshark/glib-2.90.2.tar.xz:
+  size: 5880164
+  object_id: 6ca971b9-7d6c-4626-622f-4c95ff8ae9df
+  sha: sha256:edf473b4f5ee70a31d2410622ee605dc4a2c8c46dbc0ec53c9abbaf3960232fd
+tshark/libffi-3.8.3.tar.gz:
+  size: 1773474
+  object_id: 4dbbf9de-cf6e-427b-6a74-365084b522e5
+  sha: sha256:ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2
+tshark/libgcrypt-1.12.5.tar.bz2:
+  size: 4526999
+  object_id: 3e162e1e-d959-484e-4a27-32e0873ffb30
+  sha: sha256:e44f3071bd66b6b06b7982af42bef28001984f7ea240f9fa74b575202686cbdd
+tshark/libgpg-error-1.62.tar.bz2:
+  size: 1144881
+  object_id: 76676412-9a98-4116-4462-141cc7e9686f
+  sha: sha256:d83366a8b18ed79fcd8225bf5711bf7091edde40728b6a490b8ad0a7c012efd7
+tshark/libpcap-1.11.1.tar.gz:
+  size: 1074483
+  object_id: 4e222ae7-c32f-490c-57fc-b3451b36b7a9
+  sha: sha256:7985b1d20ff82c1e384115038046e0b15034648c6f45c92e08601d4ee1b369ed
+tshark/meson-1.12.1.tar.gz:
+  size: 2524665
+  object_id: 39ba8eb4-f681-4f5b-572e-31ce1eb4c5cd
+  sha: sha256:ab0a6ca09f8ef70c564c8241fb5a23957886a0b53fb58412b5e07eaf07dba743
 tshark/ninja-1.13.2-linux.zip:
   size: 134040
   object_id: 58a01296-c662-44ad-7d20-1dfe3c400e8a
   sha: sha256:5749cbc4e668273514150a80e387a957f933c6ed3f5f11e03fb30955e2bbead6
-tshark/pkgconf-2.3.0.tar.xz:
-  size: 316160
-  object_id: 2bc28dbf-66ce-4716-5caf-79eec1ae4793
-  sha: sha256:3a9080ac51d03615e7c1910a0a2a8df08424892b5f13b0628a204d3fcce0ea8b
-tshark/wireshark-4.6.6.tar.xz:
-  size: 56334204
-  object_id: adf43ba4-4cd0-4c68-586b-471ebaaa1ea0
-  sha: sha256:27e7ff780cd68a7466082be82ca26c06a002e74a71646ef3a6e4683e444c1a86
-valkey/valkey-9.1.0.tar.gz:
-  size: 4375381
-  object_id: 92730ec1-448f-4be2-7e27-1bf1555d397b
-  sha: sha256:7789fe1df257774457bafb4c1d56c9f7020c3879a7f5b4234af9030b2bd82dfd
+tshark/pkgconf-3.0.11.tar.xz:
+  size: 429908
+  object_id: b3d3aad6-7e76-4859-695d-07e2bdf689a7
+  sha: sha256:d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4
+tshark/wireshark-4.6.10.tar.xz:
+  size: 56704568
+  object_id: 1d4ec27f-16e8-4ede-677b-bc167b83afb1
+  sha: sha256:268f41bdf8acee561b670217cf6ea74cf9e779477543e59f92f1cd00294a03dd
+valkey/valkey-9.2.1.tar.gz:
+  size: 5224638
+  object_id: 0179ed38-b2bf-4f44-4bff-3c806d00b393
+  sha: sha256:fec5d34ac6f5c7f35cddcaae368734d8a789f1af2f7c29853e790f093d848d71
 vault/vault_1.14.10_linux_amd64.zip:
   size: 130077125
   object_id: 2e353ec9-2aa7-43a7-706d-35f2ba364e44

@@ -42,6 +42,10 @@ case $1 in
   start)
     pid_guard $PIDFILE $JOB_NAME
     echo $$ > $PIDFILE
+    select=/var/vcap/packages/toolbelt-spruce/bin/spruce-select
+    if [[ -x $select ]]; then
+      $select <%= p('toolbelt.spruce') %>
+    fi
     setup_sleeper
     while true; do checkenv; done
     ;;

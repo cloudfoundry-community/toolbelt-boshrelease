@@ -86,7 +86,10 @@ fi
 # remove things that github-release puts in the directory that we don't want.
 rm -f ../${BLOB_DIR}/tag \
       ../${BLOB_DIR}/body \
-      ../${BLOB_DIR}/version
+      ../${BLOB_DIR}/version \
+      ../${BLOB_DIR}/commit_sha \
+      ../${BLOB_DIR}/timestamp \
+      ../${BLOB_DIR}/url
 
 ls -lah ../${BLOB_DIR}
 
@@ -118,15 +121,8 @@ popd
 ######
 header "Commiting and pushing changes"
 if [[ -n "$(cd ${REPO_ROOT}; git status --porcelain)" ]]; then
-  pushd ${REPO_ROOT}
-  cat >>ci/release_notes.md <<EOF
-
-# ${BLOB_NAME}
-
-- Bumped ${BLOB_NAME} to v${VERSION}
-EOF
-  popd
-
+  # The commit subject is the release note: make release collects
+  # "Bumped ..." subjects into the notes of the next release.
   # GIT!
   if [[ -z $(git config --global user.email) ]]; then
     git config --global user.email "ci@starkandwayne.com"

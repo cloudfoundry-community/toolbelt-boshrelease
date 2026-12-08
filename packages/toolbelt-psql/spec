@@ -2,5 +2,5 @@
 name: toolbelt-psql
 dependencies: []
 files:
-  - postgresql/postgresql-16.14.tar.gz
-  - postgresql/postgresql-18.4.tar.gz
+  - postgresql/postgresql-16.16.tar.gz
+  - postgresql/postgresql-18.7.tar.gz
