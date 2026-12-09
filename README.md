@@ -166,7 +166,9 @@ holds what has been released. `make help` lists the targets.
   releases and commit each new binary to `develop`, where testflight
   then tests it. The tools built from source, and cf7 and vault, are
   bumped by hand. If a blob job fails because a release had no files
-  attached yet, re-run it.
+  attached when Concourse first fetched it, clear that resource's cache
+  (`fly -t <target> clear-resource-cache -r toolbelt-boshrelease/<job>`)
+  and run the job again; a plain re-run reuses the empty fetch.
 - **Pipeline.** `ci/settings.yml` holds this release's settings and
   `ci/pipeline.yml` the shared structure; `ci/repipe` merges them and
   sets the pipeline.
