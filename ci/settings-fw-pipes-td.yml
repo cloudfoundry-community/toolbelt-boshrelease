@@ -16,7 +16,7 @@ meta:
 
   github:
     uri:          https://github.com/cloudfoundry-community/toolbelt-boshrelease.git
-    private_key:  ""
+    private_key:  ~    # anonymous: an empty string is loaded as a key
     access_token: ""
 
   bosh-lite:
