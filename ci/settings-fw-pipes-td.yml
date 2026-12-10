@@ -1,0 +1,30 @@
+---
+# Testflight only, on the thunderdome team of pipes.fivetwenty.io,
+# deploying to the Proxmox thunderdome lab's management director.
+# Merged over settings.yml by: CONCOURSE_TARGET=fw-pipes-td FLY=fly8 ci/repipe
+meta:
+  target: fw-pipes-td
+  url:    https://pipes.fivetwenty.io
+
+  testflight_only:   true
+  testflight_record: "no"    # final trusts the pipes/cloudfoundry-community notes
+  worker_tags: [thunderdome]
+
+  git:
+    email: ci@example.invalid
+    name:  CI Bot
+
+  github:
+    uri:          https://github.com/cloudfoundry-community/toolbelt-boshrelease.git
+    private_key:  ""
+    access_token: ""
+
+  bosh-lite:
+    target:   ((director.environment))
+    username: ((director.client))
+    password: ((director.client_secret))
+    cacert:   ((director.ca_cert))
+    stemcell_family: bosh-openstack-kvm   # Proxmox CPI
+    vm_type:   testflight
+    network:   testflight
+    disk_type: testflight

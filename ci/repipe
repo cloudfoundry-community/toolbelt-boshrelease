@@ -26,18 +26,22 @@ echo "Working in $(pwd)"
 need_command spruce "https://github.com/geofffranks/spruce/releases"
 need_command jq
 
-# Allow for target-specific settings
-settings_file="$(ls -1 settings.yml ${CONCOURSE_TARGET:+"settings-${CONCOURSE_TARGET}.yml"} 2>/dev/null | tail -n1)"
-if [[ -z "$settings_file" ]]; then
-  echo >&2 "Missing local settings in ci/settings.yml${CONCOURSE_TARGET:+" or ci/settings-${CONCOURSE_TARGET}.yml"}!"
+# Target-specific settings (ci/settings-<target>.yml) merge over settings.yml
+if [[ ! -f settings.yml ]]; then
+  echo >&2 "Missing local settings in ci/settings.yml!"
   exit 1
 fi
+settings_files=(settings.yml)
+if [[ -n ${CONCOURSE_TARGET} && -f settings-${CONCOURSE_TARGET}.yml ]]; then
+  settings_files+=("settings-${CONCOURSE_TARGET}.yml")
+fi
 
-echo >&2 "Using settings found in ${settings_file}"
+echo >&2 "Using settings found in ${settings_files[*]}"
 
 set -e
-trap "rm -f .deploy.yml" QUIT TERM EXIT INT
-spruce merge pipeline.yml ${settings_file} > .deploy.yml
+trap "rm -f .deploy.yml .deploy.json" QUIT TERM EXIT INT
+spruce merge pipeline.yml "${settings_files[@]}" > .deploy.yml
+
 PIPELINE=$(spruce json .deploy.yml | jq -r '.meta.pipeline // ""')
 if [[ -z ${PIPELINE} ]]; then
   echo >&2 "Missing pipeline name in ci/settings.yml!"
@@ -49,7 +53,7 @@ if [[ -z ${CONCOURSE_TARGET} ]]; then
   TARGET=${TARGET_FROM_SETTINGS}
 elif [[ "$CONCOURSE_TARGET" != "$TARGET_FROM_SETTINGS" ]]
 then
-  echo >&2 "Target in {$settings_file} differs from target in \$CONCOURSE_TARGET"
+  echo >&2 "Target in ${settings_files[*]} differs from target in \$CONCOURSE_TARGET"
   echo >&2 "  \$CONCOURSE_TARGET: $CONCOURSE_TARGET"
   echo >&2 "  Target in file:    $TARGET_FROM_SETTINGS"
   exit 1
@@ -68,7 +72,21 @@ if [[ ${EXPOSED} == "true" ]]; then
   EXPOSE=hide
 fi
 
+# meta.testflight_only: keep just the testflight job (no notifications,
+# nothing that pushes), its task on workers tagged meta.worker_tags.
+if [[ $(spruce json .deploy.yml | jq -r '.meta.testflight_only // false') == true ]]; then
+  spruce json .deploy.yml | jq '
+    (.meta.worker_tags // []) as $tags
+    | .jobs |= map(select(.name == "testflight") | del(.on_success, .on_failure)
+        | .plan |= map(if .task then .tags = $tags else . end))
+    | .groups |= map(.jobs |= map(select(. == "testflight")) | select(.jobs | length > 0))
+    | .resources |= map(select(.name == "git-develop"))
+    | {groups, jobs, resources}' > .deploy.json
+  mv .deploy.json .deploy.yml
+fi
+
 set +x
-fly --target ${TARGET} set-pipeline       --pipeline ${PIPELINE} --config .deploy.yml
-fly --target ${TARGET} unpause-pipeline   --pipeline ${PIPELINE}
-fly --target ${TARGET} ${EXPOSE}-pipeline --pipeline ${PIPELINE}
+FLY=${FLY:-fly}   # a fly matching the target's Concourse version
+$FLY --target ${TARGET} set-pipeline       --pipeline ${PIPELINE} --config .deploy.yml
+$FLY --target ${TARGET} unpause-pipeline   --pipeline ${PIPELINE}
+$FLY --target ${TARGET} ${EXPOSE}-pipeline --pipeline ${PIPELINE}

@@ -171,7 +171,16 @@ holds what has been released. `make help` lists the targets.
   and run the job again; a plain re-run reuses the empty fetch.
 - **Pipeline.** `ci/settings.yml` holds this release's settings and
   `ci/pipeline.yml` the shared structure; `ci/repipe` merges them and
-  sets the pipeline.
+  sets the pipeline. `CONCOURSE_TARGET=<target> ci/repipe` also merges
+  `ci/settings-<target>.yml` over them, and `FLY=<command>` names a
+  `fly` that matches that Concourse's version.
+- **Second testflight.** `ci/settings-fw-pipes-td.yml` sets a
+  testflight-only copy on the `thunderdome` team of
+  pipes.fivetwenty.io (`CONCOURSE_TARGET=fw-pipes-td FLY=fly8
+  ci/repipe`). It deploys on a Proxmox BOSH director with the
+  OpenStack KVM stemcells, needs no write access to this repository,
+  and records nothing: `final` checks only the testflight results of
+  the main pipeline.
 
 
 [boss]:        https://github.com/blacksmith-community/boss

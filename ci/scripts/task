@@ -54,6 +54,9 @@ fetch_notes() { git fetch -q origin "+$notes:$notes" 2> /dev/null || true; }
 case "${1:-}" in
   testflight)
     make testflight
+    # A second Concourse runs testflight for coverage only and records
+    # nothing: final trusts the notes of one pipeline.
+    [ "${TESTFLIGHT_RECORD:-yes}" != no ] || exit 0
     # Record the pass on the commit; final looks it up by tree.
     fetch_notes
     git notes --ref=testflight add -f -m "testflight passed (build ${BUILD_NAME:-local})" HEAD

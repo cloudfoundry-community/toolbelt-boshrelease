@@ -139,6 +139,10 @@ jobs:
             BOSH_CLIENT_SECRET: (( grab meta.bosh-lite.password ))
             TESTFLIGHT_DEPLOYMENT: (( grab meta.bosh-lite.deployment ))
             TESTFLIGHT_STEMCELL_FAMILY: (( grab meta.bosh-lite.stemcell_family ))
+            TESTFLIGHT_VM_TYPE:   (( grab meta.bosh-lite.vm_type || "" ))
+            TESTFLIGHT_NETWORK:   (( grab meta.bosh-lite.network || "" ))
+            TESTFLIGHT_DISK_TYPE: (( grab meta.bosh-lite.disk_type || "" ))
+            TESTFLIGHT_RECORD:    (( grab meta.testflight_record || "yes" ))
             TEST_ERRANDS:       (( grab meta.test-errands || meta.test-errand || ~ ))
     on_success: *notify_success
     on_failure: *notify_failure
