@@ -6,10 +6,10 @@
 69bad28cf70adadfb80caa2ee6c8d7fb8595207e1f2aa9eaf1f80e2acdbdcf9d  actions.mk
 # file: bosh-release-release.sh  rev: 79edb1f3d081a3be0a7f181c9fe7724adbb057d3  tag: v-0.2.3  vendored: 2026-12-08
 cd750b481216f39a874fe124bb578f50f5730cb23eb4c441ed6a9fb169cc20a5  bosh-release-release.sh
-# file: bosh-release-testflight.sh  rev: 088b775016ce52a9786e18e05353f3ff632c4735  tag: v-0.2.1  vendored: 2026-12-07
-9592754aeedf401327804d8239c6a67b2d049106b1990336cdb61b3c6f8985a3  bosh-release-testflight.sh
-# file: bosh-release.mk  rev: 7dafe49c395f2cad49a28de1354716b14e42afa8  tag: v-0.2.0  vendored: 2026-12-06
-f912051415283ca700489eefa58af3adfb85647d5924c86e0fa9974522c98012  bosh-release.mk
+# file: bosh-release-testflight.sh  rev: 6a6f64f028b65ccae3af3ba0ef754357014adef7  tag: v-0.2.6  vendored: 2026-12-10
+3597d12a1a4d27ad99febb65c642c6391cc6116fe20340a614d87f3ed1b4945e  bosh-release-testflight.sh
+# file: bosh-release.mk  rev: 6a6f64f028b65ccae3af3ba0ef754357014adef7  tag: v-0.2.6  vendored: 2026-12-10
+eb14c4f952889f326faa9124983d1b8f3912b6833383586dbb3739647188099e  bosh-release.mk
 # file: bump.mk  rev: 7dafe49c395f2cad49a28de1354716b14e42afa8  tag: v-0.2.0  vendored: 2026-12-06
 70a23b848d62e117182694cfa05c011cf60823e020e0e3458d9009a73d12db01  bump.mk
 # file: changelog-assemble.sh  rev: 7dafe49c395f2cad49a28de1354716b14e42afa8  tag: v-0.2.0  vendored: 2026-12-06

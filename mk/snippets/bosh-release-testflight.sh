@@ -12,7 +12,9 @@
 #       The whole cycle against BOSH_ENVIRONMENT (bosh CLI env vars).
 #       Settings from the environment: TESTFLIGHT_MANIFEST (required),
 #       TESTFLIGHT_STEMCELLS, TESTFLIGHT_STEMCELL_FAMILY, RELEASE_NAME,
-#       TESTFLIGHT_DEPLOYMENT, TEST_ERRANDS. Missing stemcells are
+#       TESTFLIGHT_DEPLOYMENT, TEST_ERRANDS, and TESTFLIGHT_VM_TYPE,
+#       TESTFLIGHT_NETWORK, TESTFLIGHT_DISK_TYPE (default: the first of
+#       each in the default cloud config). Missing stemcells are
 #       uploaded from bosh.io.
 #
 # The deployment name is TESTFLIGHT_DEPLOYMENT (default
@@ -147,15 +149,21 @@ run() {
         if grep -qw -- "$os" "$tmp/stemcells"; then
             echo "== Stemcell $os is on the director"
         else
-            echo "== Uploading stemcell $family-$os from bosh.io"
-            bosh -n upload-stemcell "https://bosh.io/d/stemcells/$family-$os"
+            # bosh.io names jammy stemcells with a -go_agent suffix.
+            name=$family-$os; [ "$os" != ubuntu-jammy ] || name=$name-go_agent
+            echo "== Uploading stemcell $name from bosh.io"
+            bosh -n upload-stemcell "https://bosh.io/d/stemcells/$name"
         fi
     done
 
-    bosh cloud-config > "$tmp/cloud-config.yml"
-    vm_type=$(bosh int "$tmp/cloud-config.yml" --path /vm_types/0/name)
-    network=$(bosh int "$tmp/cloud-config.yml" --path /networks/0/name)
-    disk_type=$(bosh int "$tmp/cloud-config.yml" --path /disk_types/0/name 2>/dev/null || echo default)
+    # Names set in the environment win; the rest come from the first entry
+    # of the default cloud config (a director may have only named ones).
+    if [ -z "${TESTFLIGHT_VM_TYPE:-}" ] || [ -z "${TESTFLIGHT_NETWORK:-}" ] || [ -z "${TESTFLIGHT_DISK_TYPE:-}" ]; then
+        bosh cloud-config > "$tmp/cloud-config.yml"
+    fi
+    vm_type=${TESTFLIGHT_VM_TYPE:-$(bosh int "$tmp/cloud-config.yml" --path /vm_types/0/name)}
+    network=${TESTFLIGHT_NETWORK:-$(bosh int "$tmp/cloud-config.yml" --path /networks/0/name)}
+    disk_type=${TESTFLIGHT_DISK_TYPE:-$(bosh int "$tmp/cloud-config.yml" --path /disk_types/0/name 2>/dev/null || echo default)}
 
     # Subshell: overrides sets its own EXIT trap, which must not replace
     # this one (it deletes the deployment).
