@@ -10,6 +10,9 @@ meta:
   testflight_record: "no"    # final trusts the pipes/cloudfoundry-community notes
   worker_tags: [thunderdome]
 
+  image:
+    name: genesiscommunity/concourse   # its workers cannot reach the default registry
+
   git:
     email: ci@example.invalid
     name:  CI Bot
