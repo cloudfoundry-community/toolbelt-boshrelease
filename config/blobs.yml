@@ -14,10 +14,10 @@ gaol/gaol-linux64:
   size: 8700442
   object_id: 6176383a-4259-4974-7ab8-7ca840f104c3
   sha: sha256:ee37a2dfc8ffc3c3b0a7480bb9c4ec2813f37a6abcf0b5a4764cf357963e6482
-graft/graft_1.49.1_linux_amd64.tar.gz:
-  size: 11067088
-  object_id: 80d32acd-964a-4e4a-5d85-31453b326ec1
-  sha: sha256:a3ab87a79b57e7fc43a7e6ae84d4453545b61e38709e92fe7c342806daa5eb55
+graft/graft_1.49.2_linux_amd64.tar.gz:
+  size: 11049358
+  object_id: d4ad470b-18de-4ea9-5b81-be92c4991866
+  sha: sha256:da075762550bb458af54c01e22c6b7d91a5c52d532d3f1deeccf91fa84b56923
 jq/jq-linux-amd64:
   size: 2267912
   object_id: 22c79fd2-5c10-4d00-5dd0-4ff660e4abad
