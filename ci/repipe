@@ -42,13 +42,13 @@ set -e
 trap "rm -f .deploy.yml .deploy.json" QUIT TERM EXIT INT
 spruce merge pipeline.yml "${settings_files[@]}" > .deploy.yml
 
-PIPELINE=$(spruce json .deploy.yml | jq -r '.meta.pipeline // ""')
+PIPELINE=$(spruce json .deploy.yml < /dev/null | jq -r '.meta.pipeline // ""')
 if [[ -z ${PIPELINE} ]]; then
   echo >&2 "Missing pipeline name in ci/settings.yml!"
   exit 1
 fi
 
-TARGET_FROM_SETTINGS=$(spruce json .deploy.yml | jq -r '.meta.target // ""')
+TARGET_FROM_SETTINGS=$(spruce json .deploy.yml < /dev/null | jq -r '.meta.target // ""')
 if [[ -z ${CONCOURSE_TARGET} ]]; then
   TARGET=${TARGET_FROM_SETTINGS}
 elif [[ "$CONCOURSE_TARGET" != "$TARGET_FROM_SETTINGS" ]]
@@ -66,7 +66,7 @@ if [[ -z ${TARGET} ]]; then
   exit 1
 fi
 
-EXPOSED=$(spruce json .deploy.yml | jq -r '.meta.exposed // false')
+EXPOSED=$(spruce json .deploy.yml < /dev/null | jq -r '.meta.exposed // false')
 EXPOSE=expose
 if [[ ${EXPOSED} == "true" ]]; then
   EXPOSE=hide
@@ -74,8 +74,8 @@ fi
 
 # meta.testflight_only: keep just the testflight job (no notifications,
 # nothing that pushes), its task on workers tagged meta.worker_tags.
-if [[ $(spruce json .deploy.yml | jq -r '.meta.testflight_only // false') == true ]]; then
-  spruce json .deploy.yml | jq '
+if [[ $(spruce json .deploy.yml < /dev/null | jq -r '.meta.testflight_only // false') == true ]]; then
+  spruce json .deploy.yml < /dev/null | jq '
     (.meta.worker_tags // []) as $tags
     | .jobs |= map(select(.name == "testflight") | del(.on_success, .on_failure)
         | .plan |= map(if .task then .tags = $tags else . end))
